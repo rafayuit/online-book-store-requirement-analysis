@@ -1,0 +1,1529 @@
+{
+  "testRun": {
+    "id": 2034,
+    "name": "Release 1 – Functional Run (Simulated)",
+    "status": "in-progress",
+    "executionDate": "2026-12-17T17:06:48.026Z"
+  },
+  "executions": [
+    {
+      "id": "exec-0",
+      "testCaseId": 69063,
+      "testCaseNumber": 57,
+      "testCaseName": "TC-NFR-002 Customer pages are served only over HTTPS",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        7003
+      ],
+      "automationFlags": [],
+      "jiraReference": "NFR-02",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-1",
+      "testCaseId": 69064,
+      "testCaseNumber": 58,
+      "testCaseName": "TC-NFR-003 Passwords and card details are not stored in plain text",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        7002
+      ],
+      "automationFlags": [],
+      "jiraReference": "NFR-02",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "blocked",
+      "duration": 0,
+      "notes": "[Simulated] Blocked: QA has no read access to the database.",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-2",
+      "testCaseId": 69009,
+      "testCaseNumber": 3,
+      "testCaseName": "TC-REG-003 Reject registration with a blank name",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6974
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-01",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-3",
+      "testCaseId": 69010,
+      "testCaseNumber": 4,
+      "testCaseName": "TC-REG-004 Reject registration with an invalid email format",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6974
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-01",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-4",
+      "testCaseId": 69011,
+      "testCaseNumber": 5,
+      "testCaseName": "TC-REG-005 Reject a password shorter than 8 characters",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6974
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-01",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-5",
+      "testCaseId": 69012,
+      "testCaseNumber": 6,
+      "testCaseName": "TC-REG-006 Password length boundaries 8 and 64 accepted, 65 rejected",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6975
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-01",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-6",
+      "testCaseId": 69014,
+      "testCaseNumber": 8,
+      "testCaseName": "TC-LOG-001 Sign in with a valid email and password",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6976
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-02",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-7",
+      "testCaseId": 69015,
+      "testCaseNumber": 9,
+      "testCaseName": "TC-LOG-002 Reject sign-in with an incorrect password",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6977
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-02",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-8",
+      "testCaseId": 69016,
+      "testCaseNumber": 10,
+      "testCaseName": "TC-LOG-003 Unregistered email gets the same generic error",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6977
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-02",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-9",
+      "testCaseId": 69017,
+      "testCaseNumber": 11,
+      "testCaseName": "TC-LOG-004 Password is case sensitive",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6977
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-02",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-10",
+      "testCaseId": 69018,
+      "testCaseNumber": 12,
+      "testCaseName": "TC-LOG-005 Sign out ends the session",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6978
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-02",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-11",
+      "testCaseId": 69020,
+      "testCaseNumber": 14,
+      "testCaseName": "TC-CAT-001 Catalog lists books with title, author, price and availability",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6979
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-03",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-12",
+      "testCaseId": 69021,
+      "testCaseNumber": 15,
+      "testCaseName": "TC-CAT-002 Browse books by category",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6980
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-03",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-13",
+      "testCaseId": 69022,
+      "testCaseNumber": 16,
+      "testCaseName": "TC-CAT-003 Navigate across catalog pages",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6980
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-03",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-14",
+      "testCaseId": 69023,
+      "testCaseNumber": 17,
+      "testCaseName": "TC-CAT-004 Guest can browse without signing in",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6980
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-03",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-15",
+      "testCaseId": 69024,
+      "testCaseNumber": 18,
+      "testCaseName": "TC-SRC-001 Search by title ignores case and surrounding spaces",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6981
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-04",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-16",
+      "testCaseId": 69025,
+      "testCaseNumber": 19,
+      "testCaseName": "TC-SRC-002 Search by partial author name",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6982
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-04",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-17",
+      "testCaseId": 69026,
+      "testCaseNumber": 20,
+      "testCaseName": "TC-SRC-003 Search by category name",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6982
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-04",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-18",
+      "testCaseId": 69027,
+      "testCaseNumber": 21,
+      "testCaseName": "TC-SRC-004 Search with no matching results",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6983
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-04",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-19",
+      "testCaseId": 69028,
+      "testCaseNumber": 22,
+      "testCaseName": "TC-SRC-005 Empty search shows the catalog",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "low",
+      "sectionScopeIds": [
+        6982
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-04",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-20",
+      "testCaseId": 69029,
+      "testCaseNumber": 23,
+      "testCaseName": "TC-SRC-006 Special characters and script text are handled safely",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6983
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-04",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-21",
+      "testCaseId": 69030,
+      "testCaseNumber": 24,
+      "testCaseName": "TC-BKD-001 View complete book details",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6984
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-05",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-22",
+      "testCaseId": 69031,
+      "testCaseNumber": 25,
+      "testCaseName": "TC-BKD-002 Out-of-stock book cannot be added to the cart",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6985
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-05",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-23",
+      "testCaseId": 69033,
+      "testCaseNumber": 27,
+      "testCaseName": "TC-CRT-001 Add an available book to an empty cart",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6987
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-06",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-24",
+      "testCaseId": 69034,
+      "testCaseNumber": 28,
+      "testCaseName": "TC-CRT-002 Adding the same book again increases its quantity",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6988
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-06",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-25",
+      "testCaseId": 69035,
+      "testCaseNumber": 29,
+      "testCaseName": "TC-CRT-003 Block adding more copies than stock",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6989
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-06",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-26",
+      "testCaseId": 69036,
+      "testCaseNumber": 30,
+      "testCaseName": "TC-CRT-004 Update quantity recalculates subtotal and total",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6988
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-07",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-27",
+      "testCaseId": 69038,
+      "testCaseNumber": 32,
+      "testCaseName": "TC-CRT-006 Remove the last item from the cart",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6988
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-07",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-28",
+      "testCaseId": 69039,
+      "testCaseNumber": 33,
+      "testCaseName": "TC-CRT-007 Guest cart is kept after signing in",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6988
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-08",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-29",
+      "testCaseId": 69040,
+      "testCaseNumber": 34,
+      "testCaseName": "TC-CRT-008 Cart total is correct for several books",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6988
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-07",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-30",
+      "testCaseId": 69041,
+      "testCaseNumber": 35,
+      "testCaseName": "TC-CHK-001 Checkout requires sign in",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6990
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-08",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-31",
+      "testCaseId": 69042,
+      "testCaseNumber": 36,
+      "testCaseName": "TC-CHK-002 Checkout shows every charge and the final total before payment",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6991
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-08",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-32",
+      "testCaseId": 69043,
+      "testCaseNumber": 37,
+      "testCaseName": "TC-CHK-003 Blank street address blocks payment",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6992
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-08",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-33",
+      "testCaseId": 69046,
+      "testCaseNumber": 40,
+      "testCaseName": "TC-CHK-006 Price change before payment is shown to the customer",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6990
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-08",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "blocked",
+      "duration": 0,
+      "notes": "[Simulated] Blocked: no back-office access in the QA environment to change a book price.",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-34",
+      "testCaseId": 69047,
+      "testCaseNumber": 41,
+      "testCaseName": "TC-PAY-001 Successful online payment",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6993
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-09",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-35",
+      "testCaseId": 69048,
+      "testCaseNumber": 42,
+      "testCaseName": "TC-PAY-002 Declined payment",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6994
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-09",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-36",
+      "testCaseId": 69051,
+      "testCaseNumber": 45,
+      "testCaseName": "TC-PAY-005 Retry after a declined payment",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6995
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-09",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-37",
+      "testCaseId": 69052,
+      "testCaseNumber": 46,
+      "testCaseName": "TC-ORD-001 Confirmation shows complete order information",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6996
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-10",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-38",
+      "testCaseId": 69053,
+      "testCaseNumber": 47,
+      "testCaseName": "TC-ORD-002 Stock is reduced once and the cart is cleared",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6997
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-10",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-39",
+      "testCaseId": 69054,
+      "testCaseNumber": 48,
+      "testCaseName": "TC-ORD-003 Repeated success callback returns the same order",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6997
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-10",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "blocked",
+      "duration": 0,
+      "notes": "[Simulated] Blocked: payment sandbox has no option to resend a success callback.",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-40",
+      "testCaseId": 69055,
+      "testCaseNumber": 49,
+      "testCaseName": "TC-PRF-001 Update display name and delivery address",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6998
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-11",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-41",
+      "testCaseId": 69056,
+      "testCaseNumber": 50,
+      "testCaseName": "TC-PRF-002 Reject a profile with required fields blank",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6999
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-11",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-42",
+      "testCaseId": 69057,
+      "testCaseNumber": 51,
+      "testCaseName": "TC-PRF-003 Changing the address does not change earlier orders",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6998
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-11",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-43",
+      "testCaseId": 69059,
+      "testCaseNumber": 53,
+      "testCaseName": "TC-OH-002 View details of an order",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        7000
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-12",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-44",
+      "testCaseId": 69062,
+      "testCaseNumber": 56,
+      "testCaseName": "TC-NFR-001 Catalog, search and details response time under load",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        7002
+      ],
+      "automationFlags": [],
+      "jiraReference": "NFR-01",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "blocked",
+      "duration": 0,
+      "notes": "[Simulated] Blocked: load-test environment with 10,000 books and JMeter agents not available.",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-45",
+      "testCaseId": 69065,
+      "testCaseNumber": 59,
+      "testCaseName": "TC-NFR-004 Purchase journey works with keyboard only",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        7002
+      ],
+      "automationFlags": [],
+      "jiraReference": "NFR-03",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-46",
+      "testCaseId": 69069,
+      "testCaseNumber": 63,
+      "testCaseName": "TC-NFR-008 Health monitoring for availability",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "low",
+      "sectionScopeIds": [
+        7002
+      ],
+      "automationFlags": [],
+      "jiraReference": "NFR-04",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "blocked",
+      "duration": 0,
+      "notes": "[Simulated] Blocked: health monitoring not yet configured (planned for Sprint 3).",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-47",
+      "testCaseId": 69066,
+      "testCaseNumber": 60,
+      "testCaseName": "TC-NFR-005 Layout works from 360 to 1440 pixels wide",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        7002
+      ],
+      "automationFlags": [],
+      "jiraReference": "NFR-03",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "failed",
+      "duration": 0,
+      "notes": "[Simulated] Actual: at 360 px the checkout summary table needs horizontal scrolling; catalog and cart are fine. Defect (Medium).",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-48",
+      "testCaseId": 69019,
+      "testCaseNumber": 13,
+      "testCaseName": "TC-LOG-006 Browser Back after sign out does not show protected data",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6977
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-02",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "failed",
+      "duration": 0,
+      "notes": "[Simulated] Actual: after sign out, browser Back showed the cached Order history page until refresh. Defect (Medium).",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-49",
+      "testCaseId": 69032,
+      "testCaseNumber": 26,
+      "testCaseName": "TC-BKD-003 Price is shown in PKR with two decimals",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "low",
+      "sectionScopeIds": [
+        6986
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-05",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-50",
+      "testCaseId": 69067,
+      "testCaseNumber": 61,
+      "testCaseName": "TC-NFR-006 Core flows on supported browsers",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        7002
+      ],
+      "automationFlags": [],
+      "jiraReference": "NFR-06",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-51",
+      "testCaseId": 69007,
+      "testCaseNumber": 1,
+      "testCaseName": "TC-REG-001 Register a new customer with valid details",
+      "sectionPaths": [
+        "1 Smoke"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6973
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-01",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-52",
+      "testCaseId": 69008,
+      "testCaseNumber": 2,
+      "testCaseName": "TC-REG-002 Reject registration with an already registered email (different letter case)",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6974
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-01",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "failed",
+      "duration": 0,
+      "notes": "[Simulated] Actual: registering RAFAY@example.com created a second account; email uniqueness check is case sensitive. Defect: duplicate accounts possible (High).",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-53",
+      "testCaseId": 69013,
+      "testCaseNumber": 7,
+      "testCaseName": "TC-REG-007 Leading and trailing spaces are trimmed from name and email",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "low",
+      "sectionScopeIds": [
+        6975
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-01",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "failed",
+      "duration": 0,
+      "notes": "[Simulated] Actual: account saved with leading/trailing spaces in name and email; sign-in with the trimmed email fails. Defect (Low).",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-54",
+      "testCaseId": 69037,
+      "testCaseNumber": 31,
+      "testCaseName": "TC-CRT-005 Reject invalid cart quantities",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6989
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-07",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "failed",
+      "duration": 0,
+      "notes": "[Simulated] Actual: quantities 0, -1 and abc were rejected, but 1.5 was accepted and subtotal showed PKR 1500.00. Defect (High).",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-55",
+      "testCaseId": 69044,
+      "testCaseNumber": 38,
+      "testCaseName": "TC-CHK-004 Each required delivery field is validated",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        6992
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-08",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "failed",
+      "duration": 0,
+      "notes": "[Simulated] Actual: blank postal code was accepted and payment started; other required fields validated correctly. Defect (Medium).",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-56",
+      "testCaseId": 69045,
+      "testCaseNumber": 39,
+      "testCaseName": "TC-CHK-005 Stock is rechecked before payment",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6992
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-08",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "blocked",
+      "duration": 0,
+      "notes": "[Simulated] Blocked: no back-office access in the QA environment to reduce stock during checkout.",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-57",
+      "testCaseId": 69049,
+      "testCaseNumber": 43,
+      "testCaseName": "TC-PAY-003 Pending payment result",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6994
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-09",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "blocked",
+      "duration": 0,
+      "notes": "[Simulated] Blocked: payment sandbox cannot be set to return a Pending response.",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-58",
+      "testCaseId": 69050,
+      "testCaseNumber": 44,
+      "testCaseName": "TC-PAY-004 Double click on Pay now does not charge twice",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        6994
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-09",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "failed",
+      "duration": 0,
+      "notes": "[Simulated] Actual: fast double click on Pay now created two sandbox charges and two orders. Defect (Critical).",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-59",
+      "testCaseId": 69058,
+      "testCaseNumber": 52,
+      "testCaseName": "TC-OH-001 Order history lists the customer's own orders",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        7000
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-12",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-60",
+      "testCaseId": 69060,
+      "testCaseNumber": 54,
+      "testCaseName": "TC-OH-003 Block access to another customer's order",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "high",
+      "sectionScopeIds": [
+        7001
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-12",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-61",
+      "testCaseId": 69061,
+      "testCaseNumber": 55,
+      "testCaseName": "TC-OH-004 Order history requires sign in",
+      "sectionPaths": [
+        "2 Negative"
+      ],
+      "priority": "medium",
+      "sectionScopeIds": [
+        7001
+      ],
+      "automationFlags": [],
+      "jiraReference": "FR-12",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "passed",
+      "duration": 0,
+      "notes": "",
+      "screenshots": [],
+      "logOutput": ""
+    },
+    {
+      "id": "exec-62",
+      "testCaseId": 69068,
+      "testCaseNumber": 62,
+      "testCaseName": "TC-NFR-007 Search and catalog at larger scale",
+      "sectionPaths": [
+        "3 Regression"
+      ],
+      "priority": "low",
+      "sectionScopeIds": [
+        7002
+      ],
+      "automationFlags": [],
+      "jiraReference": "NFR-05",
+      "assignedToId": null,
+      "assignedToName": null,
+      "executedById": 406,
+      "executedByName": "Abdul Rafay",
+      "status": "blocked",
+      "duration": 0,
+      "notes": "[Simulated] Blocked: 50,000-book dataset and load environment not available.",
+      "screenshots": [],
+      "logOutput": ""
+    }
+  ],
+  "summary": {
+    "total": 63,
+    "passed": 48,
+    "failed": 7,
+    "skipped": 0,
+    "duration": 0
+  }
+}

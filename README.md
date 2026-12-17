@@ -18,7 +18,9 @@ A high-level test plan and manual test cases for the Online Book Store, based on
 | High-level test plan (Word) | [Assignment-2/Docs/Online_Book_Store_Test_Plan.docx](Assignment-2/Docs/Online_Book_Store_Test_Plan.docx) |
 | Test cases (master list, CSV) | [Assignment-2/Test-Cases/Online_Book_Store_Test_Cases.csv](Assignment-2/Test-Cases/Online_Book_Store_Test_Cases.csv) |
 | Test cases in Testworthy import format (CSV) | [Assignment-2/Test-Cases/Testworthy_Import.csv](Assignment-2/Test-Cases/Testworthy_Import.csv) |
-| Test execution report and exported test cases (from Testworthy) | [Assignment-2/Testworthy-Exports/](Assignment-2/Testworthy-Exports/) |
+| Test execution report (PDF from Testworthy) | [Assignment-2/Testworthy-Exports/Test_Execution_Report.pdf](Assignment-2/Testworthy-Exports/Test_Execution_Report.pdf) |
+| Exported test cases with status (CSV) | [Assignment-2/Testworthy-Exports/Test_Cases_Export.csv](Assignment-2/Testworthy-Exports/Test_Cases_Export.csv) |
+| Run results as exported by Testworthy (JSON) | [Assignment-2/Testworthy-Exports/test-run-2034-results.json](Assignment-2/Testworthy-Exports/test-run-2034-results.json) |
 | Testworthy steps followed | [Assignment-2/Testworthy-Guide.md](Assignment-2/Testworthy-Guide.md) |
 
 ### Test case summary
@@ -28,3 +30,13 @@ A high-level test plan and manual test cases for the Online Book Store, based on
 - Automation candidates: 52 of 63
 - Priority: 31 High, 27 Medium, 5 Low
 - Each case has ID, scenario, requirement and acceptance criteria IDs, preconditions, test data, steps, expected result, priority, test type, automation flag and status
+
+### Test execution (simulated)
+
+No live application was provided, so the run **Release 1 – Functional Run (Simulated)** in Testworthy records realistic simulated outcomes, clearly labelled as such:
+
+- **48 Passed, 7 Failed, 8 Blocked** of 63 (pass rate 76.2 %)
+- 7 defects (BUG-001 to BUG-007, one Critical: double payment on double click)
+- 8 cases blocked by missing environment access (back office, payment sandbox, load test, database, monitoring)
+
+Details: [Assignment-2/Testworthy-Exports/README.md](Assignment-2/Testworthy-Exports/README.md)

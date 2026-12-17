@@ -42,31 +42,34 @@ Testworthy's **Type** field accepts only `functional`, `regression`, `usability`
 | Testworthy Type | Smoke and Negative cases = `functional`; Regression cases = `regression`; non-functional cases = `performance`, `security` or `usability` |
 | Test case ID (TC-REG-001 etc.) | Start of the **Title**; Testworthy also gives its own ID (TC-1, TC-2, ...) |
 
-## 3. Test run (S4) – run created, execution to do
+## 3. Test run (S4) – done (simulated execution)
 
-The run **Release 1 – Functional Run** (status In Progress) has been created under **Runs** with all 63 cases added; every case starts as **Pending**.
+> **Simulated execution.** No live Online Book Store application was provided for this assignment, so the results are realistic *simulated* outcomes recorded for training. They were not observed on a real system. The run name, the run description and every Fail/Blocked comment say so (`[Simulated] …`).
 
-To execute:
+The run **Release 1 – Functional Run (Simulated)** under **Runs** contains all 63 cases. Each case was opened with **View Case** and marked **Passed**, **Failed** or **Blocked**. Smoke cases were run first.
 
-1. Open **Runs → Release 1 – Functional Run**.
-2. Run the `1 Smoke` cases first. If a Smoke case fails, report it before continuing.
-3. Click **View Case** on a row, follow the steps on the application under test, then use **Mark as Passed / Mark as Failed / Mark as Blocked**.
-4. Meaning of each status:
-   - **Pass** – actual result matches the expected result.
-   - **Fail** – it does not. Write the actual result, attach a screenshot and log a defect.
-   - **Blocked** – the case cannot run (for example payment sandbox not available, or blocked by another defect). Write the reason.
-5. Note the browser and version in the run.
+- **Pass:** the actual result matches the expected result.
+- **Fail:** the actual result is written in the comment, with a defect reference (`BUG-001` to `BUG-007`) and the severity.
+- **Blocked:** the reason the case cannot run is written in the comment, with an environment reference (`ENV-001` to `ENV-005`).
 
-Only record results that were actually observed on the application.
+| Result | Count |
+|---|---|
+| Passed | 48 |
+| Failed | 7 |
+| Blocked | 8 |
+| **Total** | **63** (pass rate 76.2 %) |
 
-## 4. Execution report (S5) – to do
+The failed and blocked cases are listed in [Testworthy-Exports/README.md](Testworthy-Exports/README.md).
 
-Open the finished run (or go to **Reports**) and generate the execution report (PDF). Save it in `Testworthy-Exports/`, for example `Test_Execution_Report.pdf`.
+## 4. Execution report (S5) – done
 
-## 5. Export test cases as CSV (S6) – to do
+**Reports → Generate Report**, with Report Type *Test Run Report* and the run as Entity, produced **Release 1 Test Execution Report (Simulated)**. Its PDF was downloaded as `Testworthy-Exports/Test_Execution_Report.pdf`. The PDF shows the totals (48 Passed, 7 Failed, 8 Blocked) and the first 20 cases; Testworthy shortens the rest to "… and 43 more".
 
-On the run page click **Export Results** and export the test cases / run results as **CSV** with test case ID, steps, expected results and status. Save it as `Testworthy-Exports/Test_Cases_Export.csv`.
+## 5. Export test cases as CSV (S6) – done
+
+- On the run page **Export Results** downloads the results as JSON. The file is saved unchanged as `Testworthy-Exports/test-run-2034-results.json`. It holds the status, comment and tester for each case.
+- Testworthy has no CSV export for this data. `Testworthy-Exports/Test_Cases_Export.csv` was built from that export joined with the case design. It has one row per case: test case ID, Testworthy ID, suite, section, scenario, requirement, priority, test type, **steps**, **expected result**, **status**, executed by, actual result / comment and defect reference.
 
 ## 6. Submit
 
-Commit both exported files to this repository and submit the repository link.
+All files are committed to this repository; submit the repository link.

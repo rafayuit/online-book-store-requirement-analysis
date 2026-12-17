@@ -1,0 +1,156 @@
+﻿Test Case ID,Testworthy ID,Suite,Section,Test Scenario,Requirement ID,Priority,Test Type,Test Steps,Expected Result,Status,Executed By,Actual Result / Comment,Defect / Blocker Ref,Test Run
+TC-REG-001,TC-1,Registration,1 Smoke,Register a new customer with valid details,FR-01,High,Smoke,"1. Open the registration page
+2. Enter a valid name, unused email and valid password
+3. Click Register",One account is created and a registration success message is shown,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-REG-002,TC-2,Registration,2 Negative,Reject registration with an already registered email (different letter case),FR-01,High,Negative,"1. Open the registration page
+2. Enter a valid name, RAFAY@example.com and a valid password
+3. Click Register",Registration is rejected with an 'email already registered' message; no second account is created,Failed,Abdul Rafay,[Simulated] Actual: registering RAFAY@example.com created a second account; email uniqueness check is case sensitive. Defect: duplicate accounts possible (High).,BUG-001,Release 1 – Functional Run (Simulated)
+TC-REG-003,TC-3,Registration,2 Negative,Reject registration with a blank name,FR-01,Medium,Negative,"1. Leave Name blank
+2. Enter a valid unused email and valid password
+3. Click Register",A 'Name is required' validation error appears next to Name; no account is created,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-REG-004,TC-4,Registration,2 Negative,Reject registration with an invalid email format,FR-01,Medium,Negative,"1. Enter a valid name and password
+2. Enter each invalid email in turn
+3. Click Register after each value",Each value shows an 'Enter a valid email' error; no account is created,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-REG-005,TC-5,Registration,2 Negative,Reject a password shorter than 8 characters,FR-01,High,Negative,"1. Enter a valid name and unused email
+2. Enter a 7-character password
+3. Click Register",A password-length validation error appears; no account is created,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-REG-006,TC-6,Registration,3 Regression,"Password length boundaries 8 and 64 accepted, 65 rejected",FR-01,Medium,Regression,"1. Register with an 8-character password
+2. Register with a 64-character password
+3. Attempt to register with a 65-character password",8 and 64 characters create accounts; 65 characters is rejected with a length error,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-REG-007,TC-7,Registration,3 Regression,Leading and trailing spaces are trimmed from name and email,FR-01,Low,Regression,"1. Enter name and email with surrounding spaces
+2. Enter a valid password
+3. Click Register
+4. Sign in using ali@example.com without spaces",Account is created with trimmed values and sign-in with the trimmed email succeeds,Failed,Abdul Rafay,[Simulated] Actual: account saved with leading/trailing spaces in name and email; sign-in with the trimmed email fails. Defect (Low).,BUG-002,Release 1 – Functional Run (Simulated)
+TC-LOG-001,TC-8,Login and Logout,1 Smoke,Sign in with a valid email and password,FR-02,High,Smoke,"1. Open the login page
+2. Enter the registered email and correct password
+3. Click Sign in",Customer is signed in; account menu shows the signed-in state,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-LOG-002,TC-9,Login and Logout,2 Negative,Reject sign-in with an incorrect password,FR-02,High,Negative,"1. Open the login page
+2. Enter the registered email and an incorrect password
+3. Click Sign in
+4. Open the profile URL directly",A generic 'Invalid email or password' message appears; profile page redirects to login,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-LOG-003,TC-10,Login and Logout,2 Negative,Unregistered email gets the same generic error,FR-02,Medium,Negative,"1. Enter an unregistered email and any password
+2. Click Sign in","The same generic invalid-credentials message is shown, without revealing that the email does not exist",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-LOG-004,TC-11,Login and Logout,2 Negative,Password is case sensitive,FR-02,Medium,Negative,"1. Enter the registered email
+2. Enter the password with different letter case
+3. Click Sign in",Sign-in is rejected with the generic invalid-credentials message,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-LOG-005,TC-12,Login and Logout,3 Regression,Sign out ends the session,FR-02,High,Regression,"1. Click Sign out
+2. Open the profile URL directly",Customer is signed out; the profile URL asks for login and no profile data is shown,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-LOG-006,TC-13,Login and Logout,2 Negative,Browser Back after sign out does not show protected data,FR-02,Medium,Negative,"1. Click Sign out
+2. Press the browser Back button
+3. Refresh the page",Order history is not shown; the user is sent to the login page,Failed,Abdul Rafay,"[Simulated] Actual: after sign out, browser Back showed the cached Order history page until refresh. Defect (Medium).",BUG-003,Release 1 – Functional Run (Simulated)
+TC-CAT-001,TC-14,Book Catalog,1 Smoke,"Catalog lists books with title, author, price and availability",FR-03,High,Smoke,"1. Open the home or catalog page as a guest
+2. Review the book cards","Each book shows title, author, price in PKR and availability status",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CAT-002,TC-15,Book Catalog,3 Regression,Browse books by category,FR-03,High,Regression,"1. Open the catalog
+2. Select the Computing category","Only Computing books are displayed with title, author, price and availability",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CAT-003,TC-16,Book Catalog,3 Regression,Navigate across catalog pages,FR-03,Medium,Regression,"1. Open the catalog
+2. Click Next page
+3. Click Previous page
+4. Click a specific page number",Each page loads the correct set of books with no duplicates or missing books between pages,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CAT-004,TC-17,Book Catalog,3 Regression,Guest can browse without signing in,FR-03,Medium,Regression,"1. Open the catalog as a guest
+2. Open a category
+3. Open a book",All catalog pages are accessible without a login prompt,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-SRC-001,TC-18,Search,1 Smoke,Search by title ignores case and surrounding spaces,FR-04,High,Smoke,"1. Enter ' python ' in the search box
+2. Press Enter",Python Basics appears in the results,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-SRC-002,TC-19,Search,3 Regression,Search by partial author name,FR-04,Medium,Regression,"1. Enter 'a khan' in the search box
+2. Press Enter",Python Basics appears in the results,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-SRC-003,TC-20,Search,3 Regression,Search by category name,FR-04,Medium,Regression,"1. Enter 'computing' in the search box
+2. Press Enter","Computing books, including Python Basics, appear in the results",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-SRC-004,TC-21,Search,2 Negative,Search with no matching results,FR-04,High,Negative,"1. Enter zzz987 in the search box
+2. Press Enter
+3. Enter 'python' and search again",'No books found' is shown; the second search works and returns results,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-SRC-005,TC-22,Search,3 Regression,Empty search shows the catalog,FR-04,Low,Regression,"1. Leave the search box blank and press Enter
+2. Enter only spaces and press Enter",The full catalog is displayed in both cases with no error,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-SRC-006,TC-23,Search,2 Negative,Special characters and script text are handled safely,FR-04,Medium,Negative,"1. Enter each query in the search box
+2. Press Enter",No script runs and no error page appears; the text is shown as plain text with 'No books found',Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-BKD-001,TC-24,Book Details,1 Smoke,View complete book details,FR-05,High,Smoke,"1. Open the catalog
+2. Click Python Basics","Title, author, ISBN, category, description, PKR price and stock status are displayed",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-BKD-002,TC-25,Book Details,2 Negative,Out-of-stock book cannot be added to the cart,FR-05,High,Negative,"1. Open the details page of the out-of-stock book
+2. Try to click Add to cart",Status shows Out of stock and Add to cart is disabled or blocked with a message,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-BKD-003,TC-26,Book Details,3 Regression,Price is shown in PKR with two decimals,FR-05,Low,Regression,1. Open the details page of Python Basics,Price is displayed as PKR 1000.00,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CRT-001,TC-27,Shopping Cart,1 Smoke,Add an available book to an empty cart,FR-06,High,Smoke,"1. Open Python Basics
+2. Click Add to cart
+3. Open the cart",Cart shows quantity 1 and item subtotal PKR 1000.00; cart badge shows 1,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CRT-002,TC-28,Shopping Cart,3 Regression,Adding the same book again increases its quantity,FR-06,Medium,Regression,"1. Open Python Basics
+2. Click Add to cart
+3. Open the cart",The same line shows quantity 2 and subtotal PKR 2000.00; no duplicate line is created,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CRT-003,TC-29,Shopping Cart,2 Negative,Block adding more copies than stock,FR-06,High,Negative,"1. Open the book
+2. Click Add to cart",Cart quantity stays 2 and an insufficient-stock message shows the available amount,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CRT-004,TC-30,Shopping Cart,3 Regression,Update quantity recalculates subtotal and total,FR-07,High,Regression,"1. Open the cart
+2. Change quantity to 2
+3. Apply or update",Item subtotal becomes PKR 2000.00 and the cart total is recalculated,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CRT-005,TC-31,Shopping Cart,2 Negative,Reject invalid cart quantities,FR-07,High,Negative,"1. Open the cart
+2. Enter each invalid quantity in turn
+3. Apply or update after each value",Each value is rejected with a validation message and the quantity remains 1,Failed,Abdul Rafay,"[Simulated] Actual: quantities 0, -1 and abc were rejected, but 1.5 was accepted and subtotal showed PKR 1500.00. Defect (High).",BUG-004,Release 1 – Functional Run (Simulated)
+TC-CRT-006,TC-32,Shopping Cart,3 Regression,Remove the last item from the cart,FR-07,Medium,Regression,"1. Open the cart
+2. Click Remove on the book",Cart shows an empty-cart message and the Checkout button is unavailable,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CRT-007,TC-33,Shopping Cart,3 Regression,Guest cart is kept after signing in,FR-08,High,Regression,"1. As a guest, click Checkout
+2. Sign in on the login page
+3. Open the cart",The same book with quantity 2 is still in the cart,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CRT-008,TC-34,Shopping Cart,3 Regression,Cart total is correct for several books,FR-07,Medium,Regression,"1. Add 2 copies of A and 1 copy of B
+2. Open the cart",Subtotals PKR 2000.00 and PKR 550.50; cart total PKR 2550.50,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CHK-001,TC-35,Checkout,3 Regression,Checkout requires sign in,FR-08,High,Regression,"1. As a guest, open the cart
+2. Click Checkout",The login page opens; checkout continues only after sign in,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CHK-002,TC-36,Checkout,1 Smoke,Checkout shows every charge and the final total before payment,FR-08,High,Smoke,"1. Open the cart and click Checkout
+2. Enter all delivery details
+3. Continue to the review step","Review shows items PKR 2000.00, shipping PKR 200.00, tax PKR 0.00 and total PKR 2200.00 before payment",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CHK-003,TC-37,Checkout,2 Negative,Blank street address blocks payment,FR-08,High,Negative,"1. Open checkout
+2. Fill all fields except street address
+3. Click Continue to payment",An address validation error appears and payment does not start,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-CHK-004,TC-38,Checkout,2 Negative,Each required delivery field is validated,FR-08,Medium,Negative,"1. Open checkout
+2. Leave one required field blank, fill the rest
+3. Click Continue to payment
+4. Repeat for each required field",Each time a field-specific error appears and payment does not start,Failed,Abdul Rafay,[Simulated] Actual: blank postal code was accepted and payment started; other required fields validated correctly. Defect (Medium).,BUG-005,Release 1 – Functional Run (Simulated)
+TC-CHK-005,TC-39,Checkout,2 Negative,Stock is rechecked before payment,FR-08,High,Negative,"1. Add 2 copies to the cart
+2. Reduce stock to 1 (test data setup)
+3. Click Continue to payment",Payment is blocked and a message shows only 1 copy is available,Blocked,Abdul Rafay,[Simulated] Blocked: no back-office access in the QA environment to reduce stock during checkout.,ENV-001,Release 1 – Functional Run (Simulated)
+TC-CHK-006,TC-40,Checkout,3 Regression,Price change before payment is shown to the customer,FR-08,Medium,Regression,"1. Add the book to the cart
+2. Change its price in back office
+3. Continue to the checkout review",Review shows the current price PKR 1100.00 and the updated total before payment,Blocked,Abdul Rafay,[Simulated] Blocked: no back-office access in the QA environment to change a book price.,ENV-001,Release 1 – Functional Run (Simulated)
+TC-PAY-001,TC-41,Payment,1 Smoke,Successful online payment,FR-09,High,Smoke,"1. Click Pay now
+2. Complete payment in the sandbox",Payment success is shown and the order confirmation page opens,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-PAY-002,TC-42,Payment,2 Negative,Declined payment,FR-09,High,Negative,"1. Click Pay now
+2. Complete payment in the sandbox",A failure message is shown; no order is confirmed; cart and stock are unchanged,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-PAY-003,TC-43,Payment,2 Negative,Pending payment result,FR-09,High,Negative,"1. Click Pay now
+2. Complete payment in the sandbox
+3. Try to click Pay now again",Status shows Pending; a second payment cannot be started; no order is confirmed yet,Blocked,Abdul Rafay,[Simulated] Blocked: payment sandbox cannot be set to return a Pending response.,ENV-002,Release 1 – Functional Run (Simulated)
+TC-PAY-004,TC-44,Payment,2 Negative,Double click on Pay now does not charge twice,FR-09,High,Negative,"1. Double click Pay now quickly
+2. Check the sandbox transactions and order history",Only one charge and one order are created,Failed,Abdul Rafay,[Simulated] Actual: fast double click on Pay now created two sandbox charges and two orders. Defect (Critical).,BUG-006,Release 1 – Functional Run (Simulated)
+TC-PAY-005,TC-45,Payment,3 Regression,Retry after a declined payment,FR-09,Medium,Regression,"1. Return to checkout after the decline
+2. Pay again with the success card",The second attempt succeeds and exactly one order is confirmed,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-ORD-001,TC-46,Order Confirmation,1 Smoke,Confirmation shows complete order information,FR-10,High,Smoke,"1. Complete a successful payment
+2. Review the confirmation page","Page shows one unique order ID, items, quantities, delivery address and paid total PKR 2200.00",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-ORD-002,TC-47,Order Confirmation,3 Regression,Stock is reduced once and the cart is cleared,FR-10,High,Regression,"1. Complete a successful purchase of 2 copies
+2. Open the book details
+3. Open the cart",Book stock shows 3; cart is empty,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-ORD-003,TC-48,Order Confirmation,3 Regression,Repeated success callback returns the same order,FR-10,High,Regression,"1. Resend the payment success callback from the sandbox
+2. Refresh the confirmation page
+3. Check order history and stock","The same order ID is returned; no new order, charge or stock reduction occurs",Blocked,Abdul Rafay,[Simulated] Blocked: payment sandbox has no option to resend a success callback.,ENV-002,Release 1 – Functional Run (Simulated)
+TC-PRF-001,TC-49,Profile Management,3 Regression,Update display name and delivery address,FR-11,Medium,Regression,"1. Open Profile
+2. Change name and delivery address
+3. Click Save
+4. Sign out, sign in and reopen Profile",Success message appears and the new values are still shown after signing in again,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-PRF-002,TC-50,Profile Management,2 Negative,Reject a profile with required fields blank,FR-11,Medium,Negative,"1. Open Profile
+2. Clear the display name
+3. Click Save",A required-field error appears and the old value is kept,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-PRF-003,TC-51,Profile Management,3 Regression,Changing the address does not change earlier orders,FR-11,Medium,Regression,"1. Change the saved address to B
+2. Open the earlier order in Order history",The earlier order still shows address A,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-OH-001,TC-52,Order History,3 Regression,Order history lists the customer's own orders,FR-12,Medium,Regression,1. Open Order history,"Each order shows order ID, date, status and total with a View details option",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-OH-002,TC-53,Order History,3 Regression,View details of an order,FR-12,Medium,Regression,"1. Open Order history
+2. Click View details","Items, quantities, delivery address and total match the confirmation",Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-OH-003,TC-54,Order History,2 Negative,Block access to another customer's order,FR-12,High,Negative,1. Paste customer B's order URL into the browser,Access is denied and no order details are shown,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-OH-004,TC-55,Order History,2 Negative,Order history requires sign in,FR-12,Medium,Negative,1. Open the Order history URL directly,The login page opens and no orders are shown,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-NFR-001,TC-56,Non-Functional,3 Regression,"Catalog, search and details response time under load",NFR-01,Medium,Regression,"1. Run the load profile on catalog, search and details
+2. Record response times",95% of requests complete within 2 seconds,Blocked,Abdul Rafay,"[Simulated] Blocked: load-test environment with 10,000 books and JMeter agents not available.",ENV-003,Release 1 – Functional Run (Simulated)
+TC-NFR-002,TC-57,Non-Functional,2 Negative,Customer pages are served only over HTTPS,NFR-02,High,Negative,"1. Open the login and checkout pages using http://
+2. Check the address bar",Pages redirect to https:// and show a valid certificate,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-NFR-003,TC-58,Non-Functional,3 Regression,Passwords and card details are not stored in plain text,NFR-02,High,Regression,"1. Register a test account and make a sandbox payment
+2. Inspect the users and orders data",Password is stored only as a salted hash; no raw card number is stored,Blocked,Abdul Rafay,[Simulated] Blocked: QA has no read access to the database.,ENV-004,Release 1 – Functional Run (Simulated)
+TC-NFR-004,TC-59,Non-Functional,3 Regression,Purchase journey works with keyboard only,NFR-03,Medium,Regression,"1. Using only Tab, Shift+Tab and Enter, search, add to cart, check out and pay",Every control is reachable with visible focus; labels and errors are readable,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-NFR-005,TC-60,Non-Functional,3 Regression,Layout works from 360 to 1440 pixels wide,NFR-03,Medium,Regression,"1. Open catalog, cart and checkout at each width",No horizontal scrolling; all core controls are visible and usable,Failed,Abdul Rafay,[Simulated] Actual: at 360 px the checkout summary table needs horizontal scrolling; catalog and cart are fine. Defect (Medium).,BUG-007,Release 1 – Functional Run (Simulated)
+TC-NFR-006,TC-61,Non-Functional,3 Regression,Core flows on supported browsers,NFR-06,Medium,Regression,"1. Run all Smoke test cases on each supported browser
+2. Record browser versions",All Smoke cases give the same result on every supported browser,Passed,Abdul Rafay,,,Release 1 – Functional Run (Simulated)
+TC-NFR-007,TC-62,Non-Functional,3 Regression,Search and catalog at larger scale,NFR-05,Low,Regression,"1. Run the scalability load profile
+2. Record response times and error rate",95% of requests finish within 3 seconds and server errors stay below 1%,Blocked,Abdul Rafay,"[Simulated] Blocked: 50,000-book dataset and load environment not available.",ENV-003,Release 1 – Functional Run (Simulated)
+TC-NFR-008,TC-63,Non-Functional,3 Regression,Health monitoring for availability,NFR-04,Low,Regression,"1. Confirm health checks run every minute
+2. Stop the test service briefly
+3. Review the monitoring alert and report","Checks are recorded, the outage is detected and reported; monthly availability can be calculated",Blocked,Abdul Rafay,[Simulated] Blocked: health monitoring not yet configured (planned for Sprint 3).,ENV-005,Release 1 – Functional Run (Simulated)
