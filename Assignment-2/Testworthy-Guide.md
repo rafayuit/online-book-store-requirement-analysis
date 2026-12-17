@@ -42,12 +42,16 @@ Testworthy's **Type** field accepts only `functional`, `regression`, `usability`
 | Testworthy Type | Smoke and Negative cases = `functional`; Regression cases = `regression`; non-functional cases = `performance`, `security` or `usability` |
 | Test case ID (TC-REG-001 etc.) | Start of the **Title**; Testworthy also gives its own ID (TC-1, TC-2, ...) |
 
-## 3. Create a test run and execute (S4) – to do
+## 3. Test run (S4) – run created, execution to do
 
-1. Open the **Runs** tab and create a run, for example **Release 1 – Functional Run** (milestone Sprint 1, 2 or 3, or one run with all cases).
-2. Add all suites (63 cases).
-3. Run the `1 Smoke` sections first. If a Smoke case fails, report it before continuing.
-4. For each case follow the steps on the application under test and set the status:
+The run **Release 1 – Functional Run** (status In Progress) has been created under **Runs** with all 63 cases added; every case starts as **Pending**.
+
+To execute:
+
+1. Open **Runs → Release 1 – Functional Run**.
+2. Run the `1 Smoke` cases first. If a Smoke case fails, report it before continuing.
+3. Click **View Case** on a row, follow the steps on the application under test, then use **Mark as Passed / Mark as Failed / Mark as Blocked**.
+4. Meaning of each status:
    - **Pass** – actual result matches the expected result.
    - **Fail** – it does not. Write the actual result, attach a screenshot and log a defect.
    - **Blocked** – the case cannot run (for example payment sandbox not available, or blocked by another defect). Write the reason.
@@ -61,7 +65,7 @@ Open the finished run (or go to **Reports**) and generate the execution report (
 
 ## 5. Export test cases as CSV (S6) – to do
 
-Export the test cases / run results as **CSV** with test case ID, steps, expected results and status. Save it as `Testworthy-Exports/Test_Cases_Export.csv`.
+On the run page click **Export Results** and export the test cases / run results as **CSV** with test case ID, steps, expected results and status. Save it as `Testworthy-Exports/Test_Cases_Export.csv`.
 
 ## 6. Submit
 
