@@ -40,3 +40,31 @@ No live application was provided, so the run **Release 1 – Functional Run (Sim
 - 8 cases blocked by missing environment access (back office, payment sandbox, load test, database, monitoring)
 
 Details: [Assignment-2/Testworthy-Exports/README.md](Assignment-2/Testworthy-Exports/README.md)
+
+## Assignment 3 – Bug Reporting
+
+Exploratory testing of the sample buggy websites from the brief. Each bug is written in a standard bug report format, and the release notes summarise the results.
+
+| Deliverable | File |
+|---|---|
+| Bug reports and release notes (Excel) | [Assignment-3/Bug_Report_and_Release_Notes.xlsx](Assignment-3/Bug_Report_and_Release_Notes.xlsx) |
+
+The workbook has three sheets:
+
+- **Bug Reports**: 32 bugs (BUG-001 to BUG-032). Each one has Bug ID, website, module, bug type, title, description, steps to reproduce, expected result, actual result, severity, priority, environment and status.
+- **Release Notes**: total bugs, counts by severity, priority, website and bug type (formulas that read the Bug Reports sheet), high-severity issues, major functional problems and overall quality observations.
+- **Severity & Priority Guide**: what each severity and priority level means.
+
+### Summary
+
+| Website | Bugs |
+|---|---|
+| Buggy Cars Rating (buggy.justtestit.org) | 15 |
+| TutorialsNinja Demo (tutorialsninja.com/demo) | 9 |
+| ParaBank (parabank.parasoft.com) | 8 |
+| **Total** | **32** |
+
+- Severity: 1 Critical, 2 High, 15 Medium, 14 Low
+- Most serious: ParaBank's Admin Page opens without login and shows database Initialize/Clean controls (BUG-025). All seven service links on the ParaBank home page open raw XML files (BUG-026, BUG-027).
+- Major functional problems: invalid or out-of-stock quantities get a "Success" cart message (TutorialsNinja), products in the wrong category, and pagination/sorting errors on the Buggy Cars Rating list.
+- Not tested: features that need a login or an account, and demo.opencart.com and OrangeHRM (a bot-check page and a login page). Tested on 17-Dec-2026.
