@@ -16,7 +16,8 @@ A high-level test plan and manual test cases for the Online Book Store, based on
 | Deliverable | File |
 |---|---|
 | High-level test plan (Word) | [Assignment-2/Docs/Online_Book_Store_Test_Plan.docx](Assignment-2/Docs/Online_Book_Store_Test_Plan.docx) |
-| Test cases (CSV for Testworthy import) | [Assignment-2/Test-Cases/Online_Book_Store_Test_Cases.csv](Assignment-2/Test-Cases/Online_Book_Store_Test_Cases.csv) |
+| Test cases (master list, CSV) | [Assignment-2/Test-Cases/Online_Book_Store_Test_Cases.csv](Assignment-2/Test-Cases/Online_Book_Store_Test_Cases.csv) |
+| Test cases in Testworthy import format (CSV) | [Assignment-2/Test-Cases/Testworthy_Import.csv](Assignment-2/Test-Cases/Testworthy_Import.csv) |
 | Test execution report and exported test cases (from Testworthy) | [Assignment-2/Testworthy-Exports/](Assignment-2/Testworthy-Exports/) |
 | Testworthy steps followed | [Assignment-2/Testworthy-Guide.md](Assignment-2/Testworthy-Guide.md) |
 

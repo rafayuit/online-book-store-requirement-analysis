@@ -1,0 +1,471 @@
+"Suite","Section","Title","Description","Preconditions","Steps","Expected Results","Priority","Type","Milestone","Reference IDs"
+"S01 Registration","1 Smoke","TC-REG-001 Register a new customer with valid details","Test Case ID: TC-REG-001
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-01
+Acceptance Criteria: AC-01
+Test Data: Name: Abdul Rafay; Email: rafay@example.com; Password: Book@1234","Registration page is open; email is not registered","Open the registration page
+Enter a valid name, unused email and valid password
+Click Register","One account is created and a registration success message is shown","high","functional","Sprint 1","FR-01, AC-01"
+"S01 Registration","2 Negative","TC-REG-002 Reject registration with an already registered email (different letter case)","Test Case ID: TC-REG-002
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-01
+Acceptance Criteria: AC-02
+Test Data: Email: RAFAY@example.com","rafay@example.com is already registered","Open the registration page
+Enter a valid name, RAFAY@example.com and a valid password
+Click Register","Registration is rejected with an 'email already registered' message; no second account is created","high","functional","Sprint 1","FR-01, AC-02"
+"S01 Registration","2 Negative","TC-REG-003 Reject registration with a blank name","Test Case ID: TC-REG-003
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-01
+Acceptance Criteria: AC-25
+Test Data: Name: (blank); valid email and password","Registration page is open","Leave Name blank
+Enter a valid unused email and valid password
+Click Register","A 'Name is required' validation error appears next to Name; no account is created","medium","functional","Sprint 1","FR-01, AC-25"
+"S01 Registration","2 Negative","TC-REG-004 Reject registration with an invalid email format","Test Case ID: TC-REG-004
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-01
+Acceptance Criteria: AC-25
+Test Data: Emails: rafay@, rafay.example.com, @example.com","Registration page is open","Enter a valid name and password
+Enter each invalid email in turn
+Click Register after each value","Each value shows an 'Enter a valid email' error; no account is created","medium","functional","Sprint 1","FR-01, AC-25"
+"S01 Registration","2 Negative","TC-REG-005 Reject a password shorter than 8 characters","Test Case ID: TC-REG-005
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-01
+Acceptance Criteria: AC-25
+Test Data: Password: Book@12 (7 characters)","Registration page is open","Enter a valid name and unused email
+Enter a 7-character password
+Click Register","A password-length validation error appears; no account is created","high","functional","Sprint 1","FR-01, AC-25"
+"S01 Registration","3 Regression","TC-REG-006 Password length boundaries 8 and 64 accepted, 65 rejected","Test Case ID: TC-REG-006
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-01
+Acceptance Criteria: BR-02
+Test Data: Passwords of 8, 64 and 65 characters","Registration page is open; three unused emails available","Register with an 8-character password
+Register with a 64-character password
+Attempt to register with a 65-character password","8 and 64 characters create accounts; 65 characters is rejected with a length error","medium","regression","Sprint 1","FR-01, BR-02"
+"S01 Registration","3 Regression","TC-REG-007 Leading and trailing spaces are trimmed from name and email","Test Case ID: TC-REG-007
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-01
+Acceptance Criteria: BR-02
+Test Data: Name: '  Ali Khan  '; Email: '  ali@example.com  '","Registration page is open","Enter name and email with surrounding spaces
+Enter a valid password
+Click Register
+Sign in using ali@example.com without spaces","Account is created with trimmed values and sign-in with the trimmed email succeeds","low","regression","Sprint 1","FR-01, BR-02"
+"S02 Login and Logout","1 Smoke","TC-LOG-001 Sign in with a valid email and password","Test Case ID: TC-LOG-001
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-02
+Acceptance Criteria: AC-03
+Test Data: Registered email and correct password","Customer account exists","Open the login page
+Enter the registered email and correct password
+Click Sign in","Customer is signed in; account menu shows the signed-in state","high","functional","Sprint 1","FR-02, AC-03"
+"S02 Login and Logout","2 Negative","TC-LOG-002 Reject sign-in with an incorrect password","Test Case ID: TC-LOG-002
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-02
+Acceptance Criteria: AC-04
+Test Data: Registered email; wrong password","Customer account exists","Open the login page
+Enter the registered email and an incorrect password
+Click Sign in
+Open the profile URL directly","A generic 'Invalid email or password' message appears; profile page redirects to login","high","functional","Sprint 1","FR-02, AC-04"
+"S02 Login and Logout","2 Negative","TC-LOG-003 Unregistered email gets the same generic error","Test Case ID: TC-LOG-003
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-02
+Acceptance Criteria: AC-04
+Test Data: Email: nobody@example.com","Login page is open","Enter an unregistered email and any password
+Click Sign in","The same generic invalid-credentials message is shown, without revealing that the email does not exist","medium","functional","Sprint 1","FR-02, AC-04"
+"S02 Login and Logout","2 Negative","TC-LOG-004 Password is case sensitive","Test Case ID: TC-LOG-004
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-02
+Acceptance Criteria: BR-02
+Test Data: Password entered as book@1234","Account exists with password Book@1234","Enter the registered email
+Enter the password with different letter case
+Click Sign in","Sign-in is rejected with the generic invalid-credentials message","medium","functional","Sprint 1","FR-02, BR-02"
+"S02 Login and Logout","3 Regression","TC-LOG-005 Sign out ends the session","Test Case ID: TC-LOG-005
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-02
+Acceptance Criteria: AC-05
+Test Data: Profile URL","Customer is signed in","Click Sign out
+Open the profile URL directly","Customer is signed out; the profile URL asks for login and no profile data is shown","high","regression","Sprint 1","FR-02, AC-05"
+"S02 Login and Logout","2 Negative","TC-LOG-006 Browser Back after sign out does not show protected data","Test Case ID: TC-LOG-006
+Test Type: Negative
+Automation Candidate: No
+Requirement: FR-02
+Acceptance Criteria: AC-05
+Test Data: -","Customer is signed in and has opened Order history","Click Sign out
+Press the browser Back button
+Refresh the page","Order history is not shown; the user is sent to the login page","medium","functional","Sprint 1","FR-02, AC-05"
+"S03 Book Catalog","1 Smoke","TC-CAT-001 Catalog lists books with title, author, price and availability","Test Case ID: TC-CAT-001
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-03
+Acceptance Criteria: FR-03
+Test Data: -","Catalog contains test books","Open the home or catalog page as a guest
+Review the book cards","Each book shows title, author, price in PKR and availability status","high","functional","Sprint 1","FR-03"
+"S03 Book Catalog","3 Regression","TC-CAT-002 Browse books by category","Test Case ID: TC-CAT-002
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-03
+Acceptance Criteria: AC-06
+Test Data: Category: Computing","Catalog contains Fiction and Computing books","Open the catalog
+Select the Computing category","Only Computing books are displayed with title, author, price and availability","high","regression","Sprint 1","FR-03, AC-06"
+"S03 Book Catalog","3 Regression","TC-CAT-003 Navigate across catalog pages","Test Case ID: TC-CAT-003
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-03
+Acceptance Criteria: FR-03
+Test Data: -","Catalog has more books than one page shows","Open the catalog
+Click Next page
+Click Previous page
+Click a specific page number","Each page loads the correct set of books with no duplicates or missing books between pages","medium","regression","Sprint 1","FR-03"
+"S03 Book Catalog","3 Regression","TC-CAT-004 Guest can browse without signing in","Test Case ID: TC-CAT-004
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-03
+Acceptance Criteria: BR-01
+Test Data: -","User is signed out","Open the catalog as a guest
+Open a category
+Open a book","All catalog pages are accessible without a login prompt","medium","regression","Sprint 1","FR-03, BR-01"
+"S04 Search","1 Smoke","TC-SRC-001 Search by title ignores case and surrounding spaces","Test Case ID: TC-SRC-001
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-04
+Acceptance Criteria: AC-07
+Test Data: Query: ' python '","Catalog contains 'Python Basics' by A Khan","Enter ' python ' in the search box
+Press Enter","Python Basics appears in the results","high","functional","Sprint 1","FR-04, AC-07"
+"S04 Search","3 Regression","TC-SRC-002 Search by partial author name","Test Case ID: TC-SRC-002
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-04
+Acceptance Criteria: AC-07
+Test Data: Query: 'a khan'","Catalog contains 'Python Basics' by A Khan","Enter 'a khan' in the search box
+Press Enter","Python Basics appears in the results","medium","regression","Sprint 1","FR-04, AC-07"
+"S04 Search","3 Regression","TC-SRC-003 Search by category name","Test Case ID: TC-SRC-003
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-04
+Acceptance Criteria: AC-07
+Test Data: Query: 'computing'","Catalog contains Computing books","Enter 'computing' in the search box
+Press Enter","Computing books, including Python Basics, appear in the results","medium","regression","Sprint 1","FR-04, AC-07"
+"S04 Search","2 Negative","TC-SRC-004 Search with no matching results","Test Case ID: TC-SRC-004
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-04
+Acceptance Criteria: AC-08
+Test Data: Query: zzz987","No book matches the query","Enter zzz987 in the search box
+Press Enter
+Enter 'python' and search again","'No books found' is shown; the second search works and returns results","high","functional","Sprint 1","FR-04, AC-08"
+"S04 Search","3 Regression","TC-SRC-005 Empty search shows the catalog","Test Case ID: TC-SRC-005
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-04
+Acceptance Criteria: BR-03
+Test Data: Query: (blank) and '   '","Catalog page is open","Leave the search box blank and press Enter
+Enter only spaces and press Enter","The full catalog is displayed in both cases with no error","low","regression","Sprint 1","FR-04, BR-03"
+"S04 Search","2 Negative","TC-SRC-006 Special characters and script text are handled safely","Test Case ID: TC-SRC-006
+Test Type: Negative
+Automation Candidate: No
+Requirement: FR-04
+Acceptance Criteria: NFR-02
+Test Data: Query: <script>alert(1)</script> and ' OR 1=1 --","Catalog page is open","Enter each query in the search box
+Press Enter","No script runs and no error page appears; the text is shown as plain text with 'No books found'","medium","functional","Sprint 1","FR-04, NFR-02"
+"S05 Book Details","1 Smoke","TC-BKD-001 View complete book details","Test Case ID: TC-BKD-001
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-05
+Acceptance Criteria: AC-09
+Test Data: Book: Python Basics","Python Basics has a complete catalog record","Open the catalog
+Click Python Basics","Title, author, ISBN, category, description, PKR price and stock status are displayed","high","functional","Sprint 1","FR-05, AC-09"
+"S05 Book Details","2 Negative","TC-BKD-002 Out-of-stock book cannot be added to the cart","Test Case ID: TC-BKD-002
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-05
+Acceptance Criteria: FR-06
+Test Data: Unavailable test book","A book has stock 0","Open the details page of the out-of-stock book
+Try to click Add to cart","Status shows Out of stock and Add to cart is disabled or blocked with a message","high","functional","Sprint 1","FR-05, FR-06"
+"S05 Book Details","3 Regression","TC-BKD-003 Price is shown in PKR with two decimals","Test Case ID: TC-BKD-003
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-05
+Acceptance Criteria: BR-05
+Test Data: Book: Python Basics","Book price is 1000","Open the details page of Python Basics","Price is displayed as PKR 1000.00","low","regression","Sprint 1","FR-05, BR-05"
+"S06 Shopping Cart","1 Smoke","TC-CRT-001 Add an available book to an empty cart","Test Case ID: TC-CRT-001
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-06
+Acceptance Criteria: AC-10
+Test Data: Book: Python Basics","Python Basics costs PKR 1000.00 with stock 5; cart is empty","Open Python Basics
+Click Add to cart
+Open the cart","Cart shows quantity 1 and item subtotal PKR 1000.00; cart badge shows 1","high","functional","Sprint 2","FR-06, AC-10"
+"S06 Shopping Cart","3 Regression","TC-CRT-002 Adding the same book again increases its quantity","Test Case ID: TC-CRT-002
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-06
+Acceptance Criteria: BR-04
+Test Data: Book: Python Basics","Cart already has 1 copy of Python Basics (stock 5)","Open Python Basics
+Click Add to cart
+Open the cart","The same line shows quantity 2 and subtotal PKR 2000.00; no duplicate line is created","medium","regression","Sprint 2","FR-06, BR-04"
+"S06 Shopping Cart","2 Negative","TC-CRT-003 Block adding more copies than stock","Test Case ID: TC-CRT-003
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-06
+Acceptance Criteria: AC-11
+Test Data: Book with stock 2","Book has stock 2; cart quantity is 2","Open the book
+Click Add to cart","Cart quantity stays 2 and an insufficient-stock message shows the available amount","high","functional","Sprint 2","FR-06, AC-11"
+"S06 Shopping Cart","3 Regression","TC-CRT-004 Update quantity recalculates subtotal and total","Test Case ID: TC-CRT-004
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-07
+Acceptance Criteria: AC-12
+Test Data: New quantity: 2","Cart has 1 copy of a PKR 1000.00 book with stock 5","Open the cart
+Change quantity to 2
+Apply or update","Item subtotal becomes PKR 2000.00 and the cart total is recalculated","high","regression","Sprint 2","FR-07, AC-12"
+"S06 Shopping Cart","2 Negative","TC-CRT-005 Reject invalid cart quantities","Test Case ID: TC-CRT-005
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-07
+Acceptance Criteria: AC-26
+Test Data: Quantities: 0, -1, 1.5, abc","Cart has 1 copy of a book","Open the cart
+Enter each invalid quantity in turn
+Apply or update after each value","Each value is rejected with a validation message and the quantity remains 1","high","functional","Sprint 2","FR-07, AC-26"
+"S06 Shopping Cart","3 Regression","TC-CRT-006 Remove the last item from the cart","Test Case ID: TC-CRT-006
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-07
+Acceptance Criteria: AC-13
+Test Data: -","Cart contains one book","Open the cart
+Click Remove on the book","Cart shows an empty-cart message and the Checkout button is unavailable","medium","regression","Sprint 2","FR-07, AC-13"
+"S06 Shopping Cart","3 Regression","TC-CRT-007 Guest cart is kept after signing in","Test Case ID: TC-CRT-007
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-08
+Acceptance Criteria: AC-23
+Test Data: Registered customer","Guest has 2 copies of a book in the cart; customer account exists","As a guest, click Checkout
+Sign in on the login page
+Open the cart","The same book with quantity 2 is still in the cart","high","regression","Sprint 2","FR-08, AC-23"
+"S06 Shopping Cart","3 Regression","TC-CRT-008 Cart total is correct for several books","Test Case ID: TC-CRT-008
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-07
+Acceptance Criteria: BR-05
+Test Data: A x2, B x1","Books A (PKR 1000.00) and B (PKR 550.50) in stock","Add 2 copies of A and 1 copy of B
+Open the cart","Subtotals PKR 2000.00 and PKR 550.50; cart total PKR 2550.50","medium","regression","Sprint 2","FR-07, BR-05"
+"S07 Checkout","3 Regression","TC-CHK-001 Checkout requires sign in","Test Case ID: TC-CHK-001
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-08
+Acceptance Criteria: BR-01
+Test Data: -","Guest has a nonempty cart","As a guest, open the cart
+Click Checkout","The login page opens; checkout continues only after sign in","high","regression","Sprint 2","FR-08, BR-01"
+"S07 Checkout","1 Smoke","TC-CHK-002 Checkout shows every charge and the final total before payment","Test Case ID: TC-CHK-002
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-08
+Acceptance Criteria: AC-14
+Test Data: Valid delivery details","Signed in; items worth PKR 2000.00; test shipping PKR 200.00; tax PKR 0.00","Open the cart and click Checkout
+Enter all delivery details
+Continue to the review step","Review shows items PKR 2000.00, shipping PKR 200.00, tax PKR 0.00 and total PKR 2200.00 before payment","high","functional","Sprint 2","FR-08, AC-14"
+"S07 Checkout","2 Negative","TC-CHK-003 Blank street address blocks payment","Test Case ID: TC-CHK-003
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-08
+Acceptance Criteria: AC-15
+Test Data: Street address: (blank)","Signed in with a nonempty cart","Open checkout
+Fill all fields except street address
+Click Continue to payment","An address validation error appears and payment does not start","high","functional","Sprint 2","FR-08, AC-15"
+"S07 Checkout","2 Negative","TC-CHK-004 Each required delivery field is validated","Test Case ID: TC-CHK-004
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-08
+Acceptance Criteria: BR-06
+Test Data: Blank recipient name, city, postal code, phone in turn","Signed in with a nonempty cart","Open checkout
+Leave one required field blank, fill the rest
+Click Continue to payment
+Repeat for each required field","Each time a field-specific error appears and payment does not start","medium","functional","Sprint 2","FR-08, BR-06"
+"S07 Checkout","2 Negative","TC-CHK-005 Stock is rechecked before payment","Test Case ID: TC-CHK-005
+Test Type: Negative
+Automation Candidate: No
+Requirement: FR-08
+Acceptance Criteria: AC-24
+Test Data: -","Cart has 2 copies; stock is then reduced to 1 in back office","Add 2 copies to the cart
+Reduce stock to 1 (test data setup)
+Click Continue to payment","Payment is blocked and a message shows only 1 copy is available","high","functional","Sprint 2","FR-08, AC-24"
+"S07 Checkout","3 Regression","TC-CHK-006 Price change before payment is shown to the customer","Test Case ID: TC-CHK-006
+Test Type: Regression
+Automation Candidate: No
+Requirement: FR-08
+Acceptance Criteria: FR-08
+Test Data: -","Cart has a book at PKR 1000.00; price is then changed to PKR 1100.00","Add the book to the cart
+Change its price in back office
+Continue to the checkout review","Review shows the current price PKR 1100.00 and the updated total before payment","medium","regression","Sprint 2","FR-08"
+"S08 Payment","1 Smoke","TC-PAY-001 Successful online payment","Test Case ID: TC-PAY-001
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-09
+Acceptance Criteria: AC-16
+Test Data: Sandbox success card","Valid checkout with total PKR 2200.00; payment sandbox set to Success","Click Pay now
+Complete payment in the sandbox","Payment success is shown and the order confirmation page opens","high","functional","Sprint 2","FR-09, AC-16"
+"S08 Payment","2 Negative","TC-PAY-002 Declined payment","Test Case ID: TC-PAY-002
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-09
+Acceptance Criteria: AC-17
+Test Data: Sandbox decline card","Valid checkout; sandbox set to Decline","Click Pay now
+Complete payment in the sandbox","A failure message is shown; no order is confirmed; cart and stock are unchanged","high","functional","Sprint 2","FR-09, AC-17"
+"S08 Payment","2 Negative","TC-PAY-003 Pending payment result","Test Case ID: TC-PAY-003
+Test Type: Negative
+Automation Candidate: No
+Requirement: FR-09
+Acceptance Criteria: AC-19
+Test Data: Sandbox pending response","Valid checkout; sandbox set to Pending","Click Pay now
+Complete payment in the sandbox
+Try to click Pay now again","Status shows Pending; a second payment cannot be started; no order is confirmed yet","high","functional","Sprint 2","FR-09, AC-19"
+"S08 Payment","2 Negative","TC-PAY-004 Double click on Pay now does not charge twice","Test Case ID: TC-PAY-004
+Test Type: Negative
+Automation Candidate: No
+Requirement: FR-09
+Acceptance Criteria: AC-18
+Test Data: -","Valid checkout; sandbox set to Success","Double click Pay now quickly
+Check the sandbox transactions and order history","Only one charge and one order are created","high","functional","Sprint 2","FR-09, AC-18"
+"S08 Payment","3 Regression","TC-PAY-005 Retry after a declined payment","Test Case ID: TC-PAY-005
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-09
+Acceptance Criteria: AC-17
+Test Data: Sandbox decline then success","A previous attempt for this cart was declined","Return to checkout after the decline
+Pay again with the success card","The second attempt succeeds and exactly one order is confirmed","medium","regression","Sprint 2","FR-09, AC-17"
+"S09 Order Confirmation","1 Smoke","TC-ORD-001 Confirmation shows complete order information","Test Case ID: TC-ORD-001
+Test Type: Smoke
+Automation Candidate: Yes
+Requirement: FR-10
+Acceptance Criteria: AC-16
+Test Data: -","Payment for PKR 2200.00 verified as successful","Complete a successful payment
+Review the confirmation page","Page shows one unique order ID, items, quantities, delivery address and paid total PKR 2200.00","high","functional","Sprint 2","FR-10, AC-16"
+"S09 Order Confirmation","3 Regression","TC-ORD-002 Stock is reduced once and the cart is cleared","Test Case ID: TC-ORD-002
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-10
+Acceptance Criteria: AC-16
+Test Data: -","Book stock is 5; customer buys 2 copies","Complete a successful purchase of 2 copies
+Open the book details
+Open the cart","Book stock shows 3; cart is empty","high","regression","Sprint 2","FR-10, AC-16"
+"S09 Order Confirmation","3 Regression","TC-ORD-003 Repeated success callback returns the same order","Test Case ID: TC-ORD-003
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-10
+Acceptance Criteria: AC-18
+Test Data: Repeated sandbox callback","A checkout is already paid and confirmed","Resend the payment success callback from the sandbox
+Refresh the confirmation page
+Check order history and stock","The same order ID is returned; no new order, charge or stock reduction occurs","high","regression","Sprint 2","FR-10, AC-18"
+"S10 Profile Management","3 Regression","TC-PRF-001 Update display name and delivery address","Test Case ID: TC-PRF-001
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-11
+Acceptance Criteria: AC-20
+Test Data: Name: Abdul Rafay K; new address in Lahore","Customer is signed in","Open Profile
+Change name and delivery address
+Click Save
+Sign out, sign in and reopen Profile","Success message appears and the new values are still shown after signing in again","medium","regression","Sprint 3","FR-11, AC-20"
+"S10 Profile Management","2 Negative","TC-PRF-002 Reject a profile with required fields blank","Test Case ID: TC-PRF-002
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-11
+Acceptance Criteria: FR-11
+Test Data: Name: (blank)","Customer is signed in","Open Profile
+Clear the display name
+Click Save","A required-field error appears and the old value is kept","medium","functional","Sprint 3","FR-11"
+"S10 Profile Management","3 Regression","TC-PRF-003 Changing the address does not change earlier orders","Test Case ID: TC-PRF-003
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-11
+Acceptance Criteria: AC-20
+Test Data: New address B","Customer has a confirmed order with address A","Change the saved address to B
+Open the earlier order in Order history","The earlier order still shows address A","medium","regression","Sprint 3","FR-11, AC-20"
+"S11 Order History","3 Regression","TC-OH-001 Order history lists the customer's own orders","Test Case ID: TC-OH-001
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-12
+Acceptance Criteria: AC-21
+Test Data: -","Customer A has a confirmed order and is signed in","Open Order history","Each order shows order ID, date, status and total with a View details option","medium","regression","Sprint 3","FR-12, AC-21"
+"S11 Order History","3 Regression","TC-OH-002 View details of an order","Test Case ID: TC-OH-002
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: FR-12
+Acceptance Criteria: AC-21
+Test Data: -","Customer A has a confirmed order","Open Order history
+Click View details","Items, quantities, delivery address and total match the confirmation","medium","regression","Sprint 3","FR-12, AC-21"
+"S11 Order History","2 Negative","TC-OH-003 Block access to another customer's order","Test Case ID: TC-OH-003
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-12
+Acceptance Criteria: AC-22
+Test Data: Customer B's order URL","Customer A is signed in; an order ID belongs to customer B","Paste customer B's order URL into the browser","Access is denied and no order details are shown","high","functional","Sprint 3","FR-12, AC-22"
+"S11 Order History","2 Negative","TC-OH-004 Order history requires sign in","Test Case ID: TC-OH-004
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: FR-12
+Acceptance Criteria: BR-09
+Test Data: Order history URL","User is signed out","Open the Order history URL directly","The login page opens and no orders are shown","medium","functional","Sprint 3","FR-12, BR-09"
+"S12 Non-Functional","3 Regression","TC-NFR-001 Catalog, search and details response time under load","Test Case ID: TC-NFR-001
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: NFR-01
+Acceptance Criteria: NFR-01
+Test Data: 100 concurrent users for 15 minutes","Production-like environment with 10,000 books; load tool ready","Run the load profile on catalog, search and details
+Record response times","95% of requests complete within 2 seconds","medium","performance","Sprint 3","NFR-01"
+"S12 Non-Functional","2 Negative","TC-NFR-002 Customer pages are served only over HTTPS","Test Case ID: TC-NFR-002
+Test Type: Negative
+Automation Candidate: Yes
+Requirement: NFR-02
+Acceptance Criteria: NFR-02
+Test Data: http:// version of login and checkout URLs","Test environment available","Open the login and checkout pages using http://
+Check the address bar","Pages redirect to https:// and show a valid certificate","high","security","Sprint 3","NFR-02"
+"S12 Non-Functional","3 Regression","TC-NFR-003 Passwords and card details are not stored in plain text","Test Case ID: TC-NFR-003
+Test Type: Regression
+Automation Candidate: No
+Requirement: NFR-02
+Acceptance Criteria: NFR-02
+Test Data: Known test password","Database read access for QA; a test account exists","Register a test account and make a sandbox payment
+Inspect the users and orders data","Password is stored only as a salted hash; no raw card number is stored","high","security","Sprint 3","NFR-02"
+"S12 Non-Functional","3 Regression","TC-NFR-004 Purchase journey works with keyboard only","Test Case ID: TC-NFR-004
+Test Type: Regression
+Automation Candidate: No
+Requirement: NFR-03
+Acceptance Criteria: NFR-03
+Test Data: -","Desktop browser","Using only Tab, Shift+Tab and Enter, search, add to cart, check out and pay","Every control is reachable with visible focus; labels and errors are readable","medium","usability","Sprint 3","NFR-03"
+"S12 Non-Functional","3 Regression","TC-NFR-005 Layout works from 360 to 1440 pixels wide","Test Case ID: TC-NFR-005
+Test Type: Regression
+Automation Candidate: No
+Requirement: NFR-03
+Acceptance Criteria: NFR-03
+Test Data: Widths 360, 768, 1440","Browser responsive mode","Open catalog, cart and checkout at each width","No horizontal scrolling; all core controls are visible and usable","medium","usability","Sprint 3","NFR-03"
+"S12 Non-Functional","3 Regression","TC-NFR-006 Core flows on supported browsers","Test Case ID: TC-NFR-006
+Test Type: Regression
+Automation Candidate: No
+Requirement: NFR-06
+Acceptance Criteria: NFR-06
+Test Data: Smoke test cases","Chrome, Edge, Firefox (current and previous) and iOS Safari available","Run all Smoke test cases on each supported browser
+Record browser versions","All Smoke cases give the same result on every supported browser","medium","functional","Sprint 3","NFR-06"
+"S12 Non-Functional","3 Regression","TC-NFR-007 Search and catalog at larger scale","Test Case ID: TC-NFR-007
+Test Type: Regression
+Automation Candidate: Yes
+Requirement: NFR-05
+Acceptance Criteria: NFR-05
+Test Data: 300 concurrent users for 15 minutes","50,000 books loaded; load tool ready","Run the scalability load profile
+Record response times and error rate","95% of requests finish within 3 seconds and server errors stay below 1%","low","performance","Sprint 3","NFR-05"
+"S12 Non-Functional","3 Regression","TC-NFR-008 Health monitoring for availability","Test Case ID: TC-NFR-008
+Test Type: Regression
+Automation Candidate: No
+Requirement: NFR-04
+Acceptance Criteria: NFR-04
+Test Data: Health check every minute","Monitoring tool configured","Confirm health checks run every minute
+Stop the test service briefly
+Review the monitoring alert and report","Checks are recorded, the outage is detected and reported; monthly availability can be calculated","low","performance","Sprint 3","NFR-04"

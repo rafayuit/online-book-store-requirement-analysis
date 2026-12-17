@@ -1,71 +1,68 @@
 # Testworthy steps – Online Book Store
 
-How the test cases in `Test-Cases/Online_Book_Store_Test_Cases.csv` are managed, executed and reported in Testworthy (tasks S3 to S6 of Assignment 2).
+How the test cases are managed, executed and reported in Testworthy (`app.testworthy.us`), tasks S3 to S6 of Assignment 2.
 
-## 1. Create the project (S3)
+## Files
 
-1. Sign in to Testworthy.
-2. Create a project named **Online Book Store**.
-
-## 2. Add test suites (S3)
-
-Create these 12 suites. The `Suite` column of the CSV uses the same names.
-
-| Suite | Requirements | Cases |
-|---|---|---|
-| S01 Registration | FR-01 | TC-REG-001 to 007 |
-| S02 Login and Logout | FR-02 | TC-LOG-001 to 006 |
-| S03 Book Catalog | FR-03 | TC-CAT-001 to 004 |
-| S04 Search | FR-04 | TC-SRC-001 to 006 |
-| S05 Book Details | FR-05 | TC-BKD-001 to 003 |
-| S06 Shopping Cart | FR-06, FR-07, FR-08 | TC-CRT-001 to 008 |
-| S07 Checkout | FR-08 | TC-CHK-001 to 006 |
-| S08 Payment | FR-09 | TC-PAY-001 to 005 |
-| S09 Order Confirmation | FR-10 | TC-ORD-001 to 003 |
-| S10 Profile Management | FR-11 | TC-PRF-001 to 003 |
-| S11 Order History | FR-12 | TC-OH-001 to 004 |
-| S12 Non-Functional | NFR-01 to NFR-06 | TC-NFR-001 to 008 |
-
-## 3. Add the test cases (S2, S3)
-
-Use **Import** in the test case area and choose the CSV file. Map the columns:
-
-| CSV column | Testworthy field |
+| File | Purpose |
 |---|---|
-| Test Case ID | ID / reference (or put it at the start of the title) |
-| Test Scenario | Title |
-| Suite | Suite / section |
-| Preconditions | Preconditions |
-| Test Steps | Steps |
-| Expected Result | Expected result |
-| Priority | Priority |
-| Test Type | Type (Smoke / Regression / Negative) |
-| Automation Candidate | Custom field or tag "Automation Candidate" |
-| Requirement ID, Acceptance Criteria | References / custom field |
-| Test Data | Test data field (or append to preconditions) |
+| `Test-Cases/Online_Book_Store_Test_Cases.csv` | Master list of all 63 test cases with every field (ID, scenario, steps, expected result, priority, test type, automation candidate, requirement links, status) |
+| `Test-Cases/Testworthy_Import.csv` | The same 63 cases in Testworthy's import format, used with **Import Excel** |
 
-If the import cannot split the cases into suites, import each suite's rows separately, or move cases into the right suite after the import. Check that 63 cases are imported.
+## 1. Project and suites (S3) – done
 
-## 4. Create a test run and execute (S4)
+- Project **Online Book Store** created with **Create manually**.
+- `Testworthy_Import.csv` imported with **Import Excel**. Testworthy reported: *Imported 63 test cases, 12 new suites, 31 new sections*.
+- Milestones **Sprint 1**, **Sprint 2** and **Sprint 3** were created from the file, matching the sprint plan from Assignment 1.
 
-1. Create a test run, for example **Release 1 – Functional Run**, and include all suites.
-2. Run the Smoke cases first (9 cases). If any of them fails, report it before running the rest.
-3. For each case, follow the steps on the application and set the status:
-   - **Pass**: the actual result matches the expected result.
-   - **Fail**: it does not. Write the actual result, attach a screenshot and log a defect.
-   - **Blocked**: the case cannot run (for example, payment sandbox down, or a failed earlier step). Write the reason.
-4. Record the browser and version on the run.
+| Suite | Requirements | Cases | Milestone |
+|---|---|---|---|
+| S01 Registration | FR-01 | 7 | Sprint 1 |
+| S02 Login and Logout | FR-02 | 6 | Sprint 1 |
+| S03 Book Catalog | FR-03 | 4 | Sprint 1 |
+| S04 Search | FR-04 | 6 | Sprint 1 |
+| S05 Book Details | FR-05 | 3 | Sprint 1 |
+| S06 Shopping Cart | FR-06, FR-07, FR-08 | 8 | Sprint 2 (TC-CRT-007 is FR-08) |
+| S07 Checkout | FR-08 | 6 | Sprint 2 |
+| S08 Payment | FR-09 | 5 | Sprint 2 |
+| S09 Order Confirmation | FR-10 | 3 | Sprint 2 |
+| S10 Profile Management | FR-11 | 3 | Sprint 3 |
+| S11 Order History | FR-12 | 4 | Sprint 3 |
+| S12 Non-Functional | NFR-01 to NFR-06 | 8 | Sprint 3 |
 
-Only record results you actually observed on the application.
+## 2. How the classification appears in Testworthy (S2, task 6)
 
-## 5. Generate the execution report (S5)
+Testworthy's **Type** field accepts only `functional`, `regression`, `usability`, `performance` and `security`, so Smoke and Negative cannot be stored there. The classification is kept like this:
 
-Open the finished test run, then go to **Reports** and generate the execution report. Download it and save it in `Testworthy-Exports/`, for example `Testworthy-Exports/Test_Execution_Report.pdf`.
+| Classification | Where it is in Testworthy |
+|---|---|
+| Smoke / Negative / Regression | **Section** inside each suite: `1 Smoke`, `2 Negative`, `3 Regression`; also on the first lines of **Description** |
+| Automation Candidate (Yes / No) | **Description** (`Automation Candidate: Yes`) |
+| Requirement and acceptance criteria | **Reference IDs** column (shown as Jira Reference) and **Description** |
+| Testworthy Type | Smoke and Negative cases = `functional`; Regression cases = `regression`; non-functional cases = `performance`, `security` or `usability` |
+| Test case ID (TC-REG-001 etc.) | Start of the **Title**; Testworthy also gives its own ID (TC-1, TC-2, ...) |
 
-## 6. Export the test cases as CSV (S6)
+## 3. Create a test run and execute (S4) – to do
 
-Export the test cases, or the test run results, as **CSV**. The export must include Test case ID, test steps, expected results and status. Save it as `Testworthy-Exports/Test_Cases_Export.csv`.
+1. Open the **Runs** tab and create a run, for example **Release 1 – Functional Run** (milestone Sprint 1, 2 or 3, or one run with all cases).
+2. Add all suites (63 cases).
+3. Run the `1 Smoke` sections first. If a Smoke case fails, report it before continuing.
+4. For each case follow the steps on the application under test and set the status:
+   - **Pass** – actual result matches the expected result.
+   - **Fail** – it does not. Write the actual result, attach a screenshot and log a defect.
+   - **Blocked** – the case cannot run (for example payment sandbox not available, or blocked by another defect). Write the reason.
+5. Note the browser and version in the run.
 
-## 7. Submit
+Only record results that were actually observed on the application.
+
+## 4. Execution report (S5) – to do
+
+Open the finished run (or go to **Reports**) and generate the execution report (PDF). Save it in `Testworthy-Exports/`, for example `Test_Execution_Report.pdf`.
+
+## 5. Export test cases as CSV (S6) – to do
+
+Export the test cases / run results as **CSV** with test case ID, steps, expected results and status. Save it as `Testworthy-Exports/Test_Cases_Export.csv`.
+
+## 6. Submit
 
 Commit both exported files to this repository and submit the repository link.
