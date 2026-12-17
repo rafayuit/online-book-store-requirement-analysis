@@ -68,3 +68,19 @@ The workbook has three sheets:
 - Most serious: ParaBank's Admin Page opens without login and shows database Initialize/Clean controls (BUG-025). All seven service links on the ParaBank home page open raw XML files (BUG-026, BUG-027).
 - Major functional problems: invalid or out-of-stock quantities get a "Success" cart message (TutorialsNinja), products in the wrong category, and pagination/sorting errors on the Buggy Cars Rating list.
 - Not tested: features that need a login or an account, and demo.opencart.com and OrangeHRM (a bot-check page and a login page). Tested on 17-Dec-2026.
+
+## Assignment 4 – API Testing (Postman + JMeter)
+
+API testing of the JSONPlaceholder `posts` API. Postman is used for the functional tests and Apache JMeter for a basic load test. How to run everything: [Assignment-4/README.md](Assignment-4/README.md)
+
+| Deliverable | File |
+|---|---|
+| Postman collection (JSON) | [Assignment-4/Postman/JSONPlaceholder_API_Tests.postman_collection.json](Assignment-4/Postman/JSONPlaceholder_API_Tests.postman_collection.json) |
+| Postman environment | [Assignment-4/Postman/JSONPlaceholder.postman_environment.json](Assignment-4/Postman/JSONPlaceholder.postman_environment.json) |
+| JMeter test plan (.jmx) | [Assignment-4/JMeter/JSONPlaceholder_Load_Test.jmx](Assignment-4/JMeter/JSONPlaceholder_Load_Test.jmx) |
+| JMeter results and reports | [Assignment-4/JMeter-Results/](Assignment-4/JMeter-Results/) |
+| Screenshots | [Assignment-4/Screenshots/](Assignment-4/Screenshots/) |
+| README (how to run the tests) | [Assignment-4/README.md](Assignment-4/README.md) |
+
+- **Postman:** 7 requests (GET, POST, PUT, DELETE) and 39 automated assertions for status code, response time, response structure and field values. All passed.
+- **JMeter:** 10 users, 5 s ramp-up, 5 loops, 100 requests. Average response time 45 ms, throughput 21 requests/s, error rate 0%.

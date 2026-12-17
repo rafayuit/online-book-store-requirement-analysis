@@ -1,3 +1,5 @@
 *.pdf binary
 *.docx binary
 *.xlsx binary
+*.png binary
+*.jtl text eol=lf

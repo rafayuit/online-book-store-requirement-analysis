@@ -1,0 +1,13 @@
+﻿WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using D:\downloads\10pearls QA\repo\Assignment-4\JMeter\JSONPlaceholder_Load_Test.jmx
+Starting standalone test @ 2026 Dec 17 22:41:27 PKT (1797529287465)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     51 in 00:00:03 =   19.6/s Avg:    53 Min:    25 Max:   681 Err:     0 (0.00%) Active: 1 Started: 6 Finished: 5
+summary +     49 in 00:00:02 =   21.7/s Avg:    36 Min:    25 Max:   177 Err:     0 (0.00%) Active: 0 Started: 10 Finished: 10
+summary =    100 in 00:00:05 =   20.6/s Avg:    45 Min:    25 Max:   681 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 17 22:41:32 PKT (1797529292407)
+... end of run

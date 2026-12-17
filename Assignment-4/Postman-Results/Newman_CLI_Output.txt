@@ -1,0 +1,87 @@
+﻿newman
+
+JSONPlaceholder API Tests - Assignment 4
+
+□ 01 - GET Requests
+└ GET All Posts
+  GET https://jsonplaceholder.typicode.com/posts [200 OK, 28.48kB, 165ms]
+  √  Response time is below 2000 ms
+  √  Content-Type header is JSON
+  √  Status code is 200 OK
+  √  Response is an array of 100 posts
+  √  Every post has id, title, body and userId with correct types
+  √  Post ids are unique and run from 1 to 100
+  √  userId values are between 1 and 10
+
+└ GET Single Post (id 1)
+  GET https://jsonplaceholder.typicode.com/posts/1 [200 OK, 1.25kB, 33ms]
+  √  Response time is below 2000 ms
+  √  Content-Type header is JSON
+  √  Status code is 200 OK
+  √  Response structure matches the post schema
+  √  id is 1 and userId is 1
+  √  title has the expected value
+  √  body is a non-empty string starting with 'quia et suscipit'
+
+└ GET Posts by userId (query parameter)
+  GET https://jsonplaceholder.typicode.com/posts?userId=1 [200 OK, 3.68kB, 33ms]
+  √  Response time is below 2000 ms
+  √  Content-Type header is JSON
+  √  Status code is 200 OK
+  √  Returns 10 posts
+  √  Every returned post belongs to userId 1
+
+└ GET Non-existent Post (id 9999) - negative
+  GET https://jsonplaceholder.typicode.com/posts/9999 [404 Not Found, 912B, 343ms]
+  √  Response time is below 2000 ms
+  √  Content-Type header is JSON
+  √  Status code is 404 Not Found
+  √  Response body is an empty object
+
+□ 02 - POST Requests
+└ POST Create New Post
+  POST https://jsonplaceholder.typicode.com/posts [201 Created, 1.17kB, 658ms]
+  √  Response time is below 2000 ms
+  √  Content-Type header is JSON
+  √  Status code is 201 Created
+  √  Response structure matches the post schema
+  √  New post gets id 101
+  √  title, body and userId match the request
+
+□ 03 - PUT Requests
+└ PUT Update Post (id 1)
+  PUT https://jsonplaceholder.typicode.com/posts/1 [200 OK, 1.06kB, 722ms]
+  √  Response time is below 2000 ms
+  √  Content-Type header is JSON
+  √  Status code is 200 OK
+  √  Response structure matches the post schema
+  √  id stays 1
+  √  title and body are updated
+
+□ 04 - DELETE Requests
+└ DELETE Post (id 1)
+  DELETE https://jsonplaceholder.typicode.com/posts/1 [200 OK, 902B, 705ms]
+  √  Response time is below 2000 ms
+  √  Content-Type header is JSON
+  √  Status code is 200 OK
+  √  Response body is an empty object
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  7 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  7 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 39 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 3.2s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 30.8kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 379ms [min: 33ms, max: 722ms, s.d.: 289ms] │
+└───────────────────────────────────────────────────────────────────┘

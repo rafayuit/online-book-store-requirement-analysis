@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="JSONPlaceholder API Tests - Assignment 4" tests="7" time="2.659">
+  <testsuite name="01 - GET Requests / GET All Posts" id="5ac9ea48-8d92-4b6a-abc0-ae115cef6393" timestamp="2026-12-17T17:37:21.675Z" tests="7" failures="0" errors="0" time="0.165">
+    <testcase name="Response time is below 2000 ms" time="0.165" classname="01GetRequestsGetAllPosts"/>
+    <testcase name="Content-Type header is JSON" time="0.165" classname="01GetRequestsGetAllPosts"/>
+    <testcase name="Status code is 200 OK" time="0.165" classname="01GetRequestsGetAllPosts"/>
+    <testcase name="Response is an array of 100 posts" time="0.165" classname="01GetRequestsGetAllPosts"/>
+    <testcase name="Every post has id, title, body and userId with correct types" time="0.165" classname="01GetRequestsGetAllPosts"/>
+    <testcase name="Post ids are unique and run from 1 to 100" time="0.165" classname="01GetRequestsGetAllPosts"/>
+    <testcase name="userId values are between 1 and 10" time="0.165" classname="01GetRequestsGetAllPosts"/>
+  </testsuite>
+  <testsuite name="01 - GET Requests / GET Single Post (id 1)" id="85de7a39-8965-4840-9933-6ea18c34748a" timestamp="2026-12-17T17:37:21.675Z" tests="7" failures="0" errors="0" time="0.033">
+    <testcase name="Response time is below 2000 ms" time="0.033" classname="01GetRequestsGetSinglePostId1"/>
+    <testcase name="Content-Type header is JSON" time="0.033" classname="01GetRequestsGetSinglePostId1"/>
+    <testcase name="Status code is 200 OK" time="0.033" classname="01GetRequestsGetSinglePostId1"/>
+    <testcase name="Response structure matches the post schema" time="0.033" classname="01GetRequestsGetSinglePostId1"/>
+    <testcase name="id is 1 and userId is 1" time="0.033" classname="01GetRequestsGetSinglePostId1"/>
+    <testcase name="title has the expected value" time="0.033" classname="01GetRequestsGetSinglePostId1"/>
+    <testcase name="body is a non-empty string starting with 'quia et suscipit'" time="0.033" classname="01GetRequestsGetSinglePostId1"/>
+  </testsuite>
+  <testsuite name="01 - GET Requests / GET Posts by userId (query parameter)" id="581b0faf-e888-497a-b7e9-4e246f08666f" timestamp="2026-12-17T17:37:21.675Z" tests="5" failures="0" errors="0" time="0.033">
+    <testcase name="Response time is below 2000 ms" time="0.033" classname="01GetRequestsGetPostsByUserIdQueryParameter"/>
+    <testcase name="Content-Type header is JSON" time="0.033" classname="01GetRequestsGetPostsByUserIdQueryParameter"/>
+    <testcase name="Status code is 200 OK" time="0.033" classname="01GetRequestsGetPostsByUserIdQueryParameter"/>
+    <testcase name="Returns 10 posts" time="0.033" classname="01GetRequestsGetPostsByUserIdQueryParameter"/>
+    <testcase name="Every returned post belongs to userId 1" time="0.033" classname="01GetRequestsGetPostsByUserIdQueryParameter"/>
+  </testsuite>
+  <testsuite name="01 - GET Requests / GET Non-existent Post (id 9999) - negative" id="93ac2632-85ab-4a3c-a712-5488b67a8b32" timestamp="2026-12-17T17:37:21.675Z" tests="4" failures="0" errors="0" time="0.343">
+    <testcase name="Response time is below 2000 ms" time="0.343" classname="01GetRequestsGetNonExistentPostId9999Negative"/>
+    <testcase name="Content-Type header is JSON" time="0.343" classname="01GetRequestsGetNonExistentPostId9999Negative"/>
+    <testcase name="Status code is 404 Not Found" time="0.343" classname="01GetRequestsGetNonExistentPostId9999Negative"/>
+    <testcase name="Response body is an empty object" time="0.343" classname="01GetRequestsGetNonExistentPostId9999Negative"/>
+  </testsuite>
+  <testsuite name="02 - POST Requests / POST Create New Post" id="c2b52ea2-fa03-4abb-aedf-76a48de8bae1" timestamp="2026-12-17T17:37:21.675Z" tests="6" failures="0" errors="0" time="0.658">
+    <testcase name="Response time is below 2000 ms" time="0.658" classname="02PostRequestsPostCreateNewPost"/>
+    <testcase name="Content-Type header is JSON" time="0.658" classname="02PostRequestsPostCreateNewPost"/>
+    <testcase name="Status code is 201 Created" time="0.658" classname="02PostRequestsPostCreateNewPost"/>
+    <testcase name="Response structure matches the post schema" time="0.658" classname="02PostRequestsPostCreateNewPost"/>
+    <testcase name="New post gets id 101" time="0.658" classname="02PostRequestsPostCreateNewPost"/>
+    <testcase name="title, body and userId match the request" time="0.658" classname="02PostRequestsPostCreateNewPost"/>
+  </testsuite>
+  <testsuite name="03 - PUT Requests / PUT Update Post (id 1)" id="f031e399-ff83-49ee-a7a0-7f365b489ca5" timestamp="2026-12-17T17:37:21.675Z" tests="6" failures="0" errors="0" time="0.722">
+    <testcase name="Response time is below 2000 ms" time="0.722" classname="03PutRequestsPutUpdatePostId1"/>
+    <testcase name="Content-Type header is JSON" time="0.722" classname="03PutRequestsPutUpdatePostId1"/>
+    <testcase name="Status code is 200 OK" time="0.722" classname="03PutRequestsPutUpdatePostId1"/>
+    <testcase name="Response structure matches the post schema" time="0.722" classname="03PutRequestsPutUpdatePostId1"/>
+    <testcase name="id stays 1" time="0.722" classname="03PutRequestsPutUpdatePostId1"/>
+    <testcase name="title and body are updated" time="0.722" classname="03PutRequestsPutUpdatePostId1"/>
+  </testsuite>
+  <testsuite name="04 - DELETE Requests / DELETE Post (id 1)" id="76317197-61a7-4fba-8e5f-9e810651a1b1" timestamp="2026-12-17T17:37:21.675Z" tests="4" failures="0" errors="0" time="0.705">
+    <testcase name="Response time is below 2000 ms" time="0.705" classname="04DeleteRequestsDeletePostId1"/>
+    <testcase name="Content-Type header is JSON" time="0.705" classname="04DeleteRequestsDeletePostId1"/>
+    <testcase name="Status code is 200 OK" time="0.705" classname="04DeleteRequestsDeletePostId1"/>
+    <testcase name="Response body is an empty object" time="0.705" classname="04DeleteRequestsDeletePostId1"/>
+  </testsuite>
+</testsuites>
