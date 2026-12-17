@@ -1,0 +1,156 @@
+"Test Case ID","Suite","Test Scenario","Requirement ID","Acceptance Criteria","Preconditions","Test Data","Test Steps","Expected Result","Priority","Test Type","Automation Candidate","Status"
+"TC-REG-001","Registration","Register a new customer with valid details","FR-01","AC-01","Registration page is open; email is not registered","Name: Abdul Rafay; Email: rafay@example.com; Password: Book@1234","1. Open the registration page
+2. Enter a valid name, unused email and valid password
+3. Click Register","One account is created and a registration success message is shown","High","Smoke","Yes","Untested"
+"TC-REG-002","Registration","Reject registration with an already registered email (different letter case)","FR-01","AC-02","rafay@example.com is already registered","Email: RAFAY@example.com","1. Open the registration page
+2. Enter a valid name, RAFAY@example.com and a valid password
+3. Click Register","Registration is rejected with an 'email already registered' message; no second account is created","High","Negative","Yes","Untested"
+"TC-REG-003","Registration","Reject registration with a blank name","FR-01","AC-25","Registration page is open","Name: (blank); valid email and password","1. Leave Name blank
+2. Enter a valid unused email and valid password
+3. Click Register","A 'Name is required' validation error appears next to Name; no account is created","Medium","Negative","Yes","Untested"
+"TC-REG-004","Registration","Reject registration with an invalid email format","FR-01","AC-25","Registration page is open","Emails: rafay@, rafay.example.com, @example.com","1. Enter a valid name and password
+2. Enter each invalid email in turn
+3. Click Register after each value","Each value shows an 'Enter a valid email' error; no account is created","Medium","Negative","Yes","Untested"
+"TC-REG-005","Registration","Reject a password shorter than 8 characters","FR-01","AC-25","Registration page is open","Password: Book@12 (7 characters)","1. Enter a valid name and unused email
+2. Enter a 7-character password
+3. Click Register","A password-length validation error appears; no account is created","High","Negative","Yes","Untested"
+"TC-REG-006","Registration","Password length boundaries 8 and 64 accepted, 65 rejected","FR-01","BR-02","Registration page is open; three unused emails available","Passwords of 8, 64 and 65 characters","1. Register with an 8-character password
+2. Register with a 64-character password
+3. Attempt to register with a 65-character password","8 and 64 characters create accounts; 65 characters is rejected with a length error","Medium","Regression","Yes","Untested"
+"TC-REG-007","Registration","Leading and trailing spaces are trimmed from name and email","FR-01","BR-02","Registration page is open","Name: '  Ali Khan  '; Email: '  ali@example.com  '","1. Enter name and email with surrounding spaces
+2. Enter a valid password
+3. Click Register
+4. Sign in using ali@example.com without spaces","Account is created with trimmed values and sign-in with the trimmed email succeeds","Low","Regression","Yes","Untested"
+"TC-LOG-001","Login and Logout","Sign in with a valid email and password","FR-02","AC-03","Customer account exists","Registered email and correct password","1. Open the login page
+2. Enter the registered email and correct password
+3. Click Sign in","Customer is signed in; account menu shows the signed-in state","High","Smoke","Yes","Untested"
+"TC-LOG-002","Login and Logout","Reject sign-in with an incorrect password","FR-02","AC-04","Customer account exists","Registered email; wrong password","1. Open the login page
+2. Enter the registered email and an incorrect password
+3. Click Sign in
+4. Open the profile URL directly","A generic 'Invalid email or password' message appears; profile page redirects to login","High","Negative","Yes","Untested"
+"TC-LOG-003","Login and Logout","Unregistered email gets the same generic error","FR-02","AC-04","Login page is open","Email: nobody@example.com","1. Enter an unregistered email and any password
+2. Click Sign in","The same generic invalid-credentials message is shown, without revealing that the email does not exist","Medium","Negative","Yes","Untested"
+"TC-LOG-004","Login and Logout","Password is case sensitive","FR-02","BR-02","Account exists with password Book@1234","Password entered as book@1234","1. Enter the registered email
+2. Enter the password with different letter case
+3. Click Sign in","Sign-in is rejected with the generic invalid-credentials message","Medium","Negative","Yes","Untested"
+"TC-LOG-005","Login and Logout","Sign out ends the session","FR-02","AC-05","Customer is signed in","Profile URL","1. Click Sign out
+2. Open the profile URL directly","Customer is signed out; the profile URL asks for login and no profile data is shown","High","Regression","Yes","Untested"
+"TC-LOG-006","Login and Logout","Browser Back after sign out does not show protected data","FR-02","AC-05","Customer is signed in and has opened Order history","-","1. Click Sign out
+2. Press the browser Back button
+3. Refresh the page","Order history is not shown; the user is sent to the login page","Medium","Negative","No","Untested"
+"TC-CAT-001","Book Catalog","Catalog lists books with title, author, price and availability","FR-03","FR-03","Catalog contains test books","-","1. Open the home or catalog page as a guest
+2. Review the book cards","Each book shows title, author, price in PKR and availability status","High","Smoke","Yes","Untested"
+"TC-CAT-002","Book Catalog","Browse books by category","FR-03","AC-06","Catalog contains Fiction and Computing books","Category: Computing","1. Open the catalog
+2. Select the Computing category","Only Computing books are displayed with title, author, price and availability","High","Regression","Yes","Untested"
+"TC-CAT-003","Book Catalog","Navigate across catalog pages","FR-03","FR-03","Catalog has more books than one page shows","-","1. Open the catalog
+2. Click Next page
+3. Click Previous page
+4. Click a specific page number","Each page loads the correct set of books with no duplicates or missing books between pages","Medium","Regression","Yes","Untested"
+"TC-CAT-004","Book Catalog","Guest can browse without signing in","FR-03","BR-01","User is signed out","-","1. Open the catalog as a guest
+2. Open a category
+3. Open a book","All catalog pages are accessible without a login prompt","Medium","Regression","Yes","Untested"
+"TC-SRC-001","Search","Search by title ignores case and surrounding spaces","FR-04","AC-07","Catalog contains 'Python Basics' by A Khan","Query: ' python '","1. Enter ' python ' in the search box
+2. Press Enter","Python Basics appears in the results","High","Smoke","Yes","Untested"
+"TC-SRC-002","Search","Search by partial author name","FR-04","AC-07","Catalog contains 'Python Basics' by A Khan","Query: 'a khan'","1. Enter 'a khan' in the search box
+2. Press Enter","Python Basics appears in the results","Medium","Regression","Yes","Untested"
+"TC-SRC-003","Search","Search by category name","FR-04","AC-07","Catalog contains Computing books","Query: 'computing'","1. Enter 'computing' in the search box
+2. Press Enter","Computing books, including Python Basics, appear in the results","Medium","Regression","Yes","Untested"
+"TC-SRC-004","Search","Search with no matching results","FR-04","AC-08","No book matches the query","Query: zzz987","1. Enter zzz987 in the search box
+2. Press Enter
+3. Enter 'python' and search again","'No books found' is shown; the second search works and returns results","High","Negative","Yes","Untested"
+"TC-SRC-005","Search","Empty search shows the catalog","FR-04","BR-03","Catalog page is open","Query: (blank) and '   '","1. Leave the search box blank and press Enter
+2. Enter only spaces and press Enter","The full catalog is displayed in both cases with no error","Low","Regression","Yes","Untested"
+"TC-SRC-006","Search","Special characters and script text are handled safely","FR-04","NFR-02","Catalog page is open","Query: <script>alert(1)</script> and ' OR 1=1 --","1. Enter each query in the search box
+2. Press Enter","No script runs and no error page appears; the text is shown as plain text with 'No books found'","Medium","Negative","No","Untested"
+"TC-BKD-001","Book Details","View complete book details","FR-05","AC-09","Python Basics has a complete catalog record","Book: Python Basics","1. Open the catalog
+2. Click Python Basics","Title, author, ISBN, category, description, PKR price and stock status are displayed","High","Smoke","Yes","Untested"
+"TC-BKD-002","Book Details","Out-of-stock book cannot be added to the cart","FR-05","FR-06","A book has stock 0","Unavailable test book","1. Open the details page of the out-of-stock book
+2. Try to click Add to cart","Status shows Out of stock and Add to cart is disabled or blocked with a message","High","Negative","Yes","Untested"
+"TC-BKD-003","Book Details","Price is shown in PKR with two decimals","FR-05","BR-05","Book price is 1000","Book: Python Basics","1. Open the details page of Python Basics","Price is displayed as PKR 1000.00","Low","Regression","Yes","Untested"
+"TC-CRT-001","Shopping Cart","Add an available book to an empty cart","FR-06","AC-10","Python Basics costs PKR 1000.00 with stock 5; cart is empty","Book: Python Basics","1. Open Python Basics
+2. Click Add to cart
+3. Open the cart","Cart shows quantity 1 and item subtotal PKR 1000.00; cart badge shows 1","High","Smoke","Yes","Untested"
+"TC-CRT-002","Shopping Cart","Adding the same book again increases its quantity","FR-06","BR-04","Cart already has 1 copy of Python Basics (stock 5)","Book: Python Basics","1. Open Python Basics
+2. Click Add to cart
+3. Open the cart","The same line shows quantity 2 and subtotal PKR 2000.00; no duplicate line is created","Medium","Regression","Yes","Untested"
+"TC-CRT-003","Shopping Cart","Block adding more copies than stock","FR-06","AC-11","Book has stock 2; cart quantity is 2","Book with stock 2","1. Open the book
+2. Click Add to cart","Cart quantity stays 2 and an insufficient-stock message shows the available amount","High","Negative","Yes","Untested"
+"TC-CRT-004","Shopping Cart","Update quantity recalculates subtotal and total","FR-07","AC-12","Cart has 1 copy of a PKR 1000.00 book with stock 5","New quantity: 2","1. Open the cart
+2. Change quantity to 2
+3. Apply or update","Item subtotal becomes PKR 2000.00 and the cart total is recalculated","High","Regression","Yes","Untested"
+"TC-CRT-005","Shopping Cart","Reject invalid cart quantities","FR-07","AC-26","Cart has 1 copy of a book","Quantities: 0, -1, 1.5, abc","1. Open the cart
+2. Enter each invalid quantity in turn
+3. Apply or update after each value","Each value is rejected with a validation message and the quantity remains 1","High","Negative","Yes","Untested"
+"TC-CRT-006","Shopping Cart","Remove the last item from the cart","FR-07","AC-13","Cart contains one book","-","1. Open the cart
+2. Click Remove on the book","Cart shows an empty-cart message and the Checkout button is unavailable","Medium","Regression","Yes","Untested"
+"TC-CRT-007","Shopping Cart","Guest cart is kept after signing in","FR-08","AC-23","Guest has 2 copies of a book in the cart; customer account exists","Registered customer","1. As a guest, click Checkout
+2. Sign in on the login page
+3. Open the cart","The same book with quantity 2 is still in the cart","High","Regression","Yes","Untested"
+"TC-CRT-008","Shopping Cart","Cart total is correct for several books","FR-07","BR-05","Books A (PKR 1000.00) and B (PKR 550.50) in stock","A x2, B x1","1. Add 2 copies of A and 1 copy of B
+2. Open the cart","Subtotals PKR 2000.00 and PKR 550.50; cart total PKR 2550.50","Medium","Regression","Yes","Untested"
+"TC-CHK-001","Checkout","Checkout requires sign in","FR-08","BR-01","Guest has a nonempty cart","-","1. As a guest, open the cart
+2. Click Checkout","The login page opens; checkout continues only after sign in","High","Regression","Yes","Untested"
+"TC-CHK-002","Checkout","Checkout shows every charge and the final total before payment","FR-08","AC-14","Signed in; items worth PKR 2000.00; test shipping PKR 200.00; tax PKR 0.00","Valid delivery details","1. Open the cart and click Checkout
+2. Enter all delivery details
+3. Continue to the review step","Review shows items PKR 2000.00, shipping PKR 200.00, tax PKR 0.00 and total PKR 2200.00 before payment","High","Smoke","Yes","Untested"
+"TC-CHK-003","Checkout","Blank street address blocks payment","FR-08","AC-15","Signed in with a nonempty cart","Street address: (blank)","1. Open checkout
+2. Fill all fields except street address
+3. Click Continue to payment","An address validation error appears and payment does not start","High","Negative","Yes","Untested"
+"TC-CHK-004","Checkout","Each required delivery field is validated","FR-08","BR-06","Signed in with a nonempty cart","Blank recipient name, city, postal code, phone in turn","1. Open checkout
+2. Leave one required field blank, fill the rest
+3. Click Continue to payment
+4. Repeat for each required field","Each time a field-specific error appears and payment does not start","Medium","Negative","Yes","Untested"
+"TC-CHK-005","Checkout","Stock is rechecked before payment","FR-08","AC-24","Cart has 2 copies; stock is then reduced to 1 in back office","-","1. Add 2 copies to the cart
+2. Reduce stock to 1 (test data setup)
+3. Click Continue to payment","Payment is blocked and a message shows only 1 copy is available","High","Negative","No","Untested"
+"TC-CHK-006","Checkout","Price change before payment is shown to the customer","FR-08","FR-08","Cart has a book at PKR 1000.00; price is then changed to PKR 1100.00","-","1. Add the book to the cart
+2. Change its price in back office
+3. Continue to the checkout review","Review shows the current price PKR 1100.00 and the updated total before payment","Medium","Regression","No","Untested"
+"TC-PAY-001","Payment","Successful online payment","FR-09","AC-16","Valid checkout with total PKR 2200.00; payment sandbox set to Success","Sandbox success card","1. Click Pay now
+2. Complete payment in the sandbox","Payment success is shown and the order confirmation page opens","High","Smoke","Yes","Untested"
+"TC-PAY-002","Payment","Declined payment","FR-09","AC-17","Valid checkout; sandbox set to Decline","Sandbox decline card","1. Click Pay now
+2. Complete payment in the sandbox","A failure message is shown; no order is confirmed; cart and stock are unchanged","High","Negative","Yes","Untested"
+"TC-PAY-003","Payment","Pending payment result","FR-09","AC-19","Valid checkout; sandbox set to Pending","Sandbox pending response","1. Click Pay now
+2. Complete payment in the sandbox
+3. Try to click Pay now again","Status shows Pending; a second payment cannot be started; no order is confirmed yet","High","Negative","No","Untested"
+"TC-PAY-004","Payment","Double click on Pay now does not charge twice","FR-09","AC-18","Valid checkout; sandbox set to Success","-","1. Double click Pay now quickly
+2. Check the sandbox transactions and order history","Only one charge and one order are created","High","Negative","No","Untested"
+"TC-PAY-005","Payment","Retry after a declined payment","FR-09","AC-17","A previous attempt for this cart was declined","Sandbox decline then success","1. Return to checkout after the decline
+2. Pay again with the success card","The second attempt succeeds and exactly one order is confirmed","Medium","Regression","Yes","Untested"
+"TC-ORD-001","Order Confirmation","Confirmation shows complete order information","FR-10","AC-16","Payment for PKR 2200.00 verified as successful","-","1. Complete a successful payment
+2. Review the confirmation page","Page shows one unique order ID, items, quantities, delivery address and paid total PKR 2200.00","High","Smoke","Yes","Untested"
+"TC-ORD-002","Order Confirmation","Stock is reduced once and the cart is cleared","FR-10","AC-16","Book stock is 5; customer buys 2 copies","-","1. Complete a successful purchase of 2 copies
+2. Open the book details
+3. Open the cart","Book stock shows 3; cart is empty","High","Regression","Yes","Untested"
+"TC-ORD-003","Order Confirmation","Repeated success callback returns the same order","FR-10","AC-18","A checkout is already paid and confirmed","Repeated sandbox callback","1. Resend the payment success callback from the sandbox
+2. Refresh the confirmation page
+3. Check order history and stock","The same order ID is returned; no new order, charge or stock reduction occurs","High","Regression","Yes","Untested"
+"TC-PRF-001","Profile Management","Update display name and delivery address","FR-11","AC-20","Customer is signed in","Name: Abdul Rafay K; new address in Lahore","1. Open Profile
+2. Change name and delivery address
+3. Click Save
+4. Sign out, sign in and reopen Profile","Success message appears and the new values are still shown after signing in again","Medium","Regression","Yes","Untested"
+"TC-PRF-002","Profile Management","Reject a profile with required fields blank","FR-11","FR-11","Customer is signed in","Name: (blank)","1. Open Profile
+2. Clear the display name
+3. Click Save","A required-field error appears and the old value is kept","Medium","Negative","Yes","Untested"
+"TC-PRF-003","Profile Management","Changing the address does not change earlier orders","FR-11","AC-20","Customer has a confirmed order with address A","New address B","1. Change the saved address to B
+2. Open the earlier order in Order history","The earlier order still shows address A","Medium","Regression","Yes","Untested"
+"TC-OH-001","Order History","Order history lists the customer's own orders","FR-12","AC-21","Customer A has a confirmed order and is signed in","-","1. Open Order history","Each order shows order ID, date, status and total with a View details option","Medium","Regression","Yes","Untested"
+"TC-OH-002","Order History","View details of an order","FR-12","AC-21","Customer A has a confirmed order","-","1. Open Order history
+2. Click View details","Items, quantities, delivery address and total match the confirmation","Medium","Regression","Yes","Untested"
+"TC-OH-003","Order History","Block access to another customer's order","FR-12","AC-22","Customer A is signed in; an order ID belongs to customer B","Customer B's order URL","1. Paste customer B's order URL into the browser","Access is denied and no order details are shown","High","Negative","Yes","Untested"
+"TC-OH-004","Order History","Order history requires sign in","FR-12","BR-09","User is signed out","Order history URL","1. Open the Order history URL directly","The login page opens and no orders are shown","Medium","Negative","Yes","Untested"
+"TC-NFR-001","Non-Functional","Catalog, search and details response time under load","NFR-01","NFR-01","Production-like environment with 10,000 books; load tool ready","100 concurrent users for 15 minutes","1. Run the load profile on catalog, search and details
+2. Record response times","95% of requests complete within 2 seconds","Medium","Regression","Yes","Untested"
+"TC-NFR-002","Non-Functional","Customer pages are served only over HTTPS","NFR-02","NFR-02","Test environment available","http:// version of login and checkout URLs","1. Open the login and checkout pages using http://
+2. Check the address bar","Pages redirect to https:// and show a valid certificate","High","Negative","Yes","Untested"
+"TC-NFR-003","Non-Functional","Passwords and card details are not stored in plain text","NFR-02","NFR-02","Database read access for QA; a test account exists","Known test password","1. Register a test account and make a sandbox payment
+2. Inspect the users and orders data","Password is stored only as a salted hash; no raw card number is stored","High","Regression","No","Untested"
+"TC-NFR-004","Non-Functional","Purchase journey works with keyboard only","NFR-03","NFR-03","Desktop browser","-","1. Using only Tab, Shift+Tab and Enter, search, add to cart, check out and pay","Every control is reachable with visible focus; labels and errors are readable","Medium","Regression","No","Untested"
+"TC-NFR-005","Non-Functional","Layout works from 360 to 1440 pixels wide","NFR-03","NFR-03","Browser responsive mode","Widths 360, 768, 1440","1. Open catalog, cart and checkout at each width","No horizontal scrolling; all core controls are visible and usable","Medium","Regression","No","Untested"
+"TC-NFR-006","Non-Functional","Core flows on supported browsers","NFR-06","NFR-06","Chrome, Edge, Firefox (current and previous) and iOS Safari available","Smoke test cases","1. Run all Smoke test cases on each supported browser
+2. Record browser versions","All Smoke cases give the same result on every supported browser","Medium","Regression","No","Untested"
+"TC-NFR-007","Non-Functional","Search and catalog at larger scale","NFR-05","NFR-05","50,000 books loaded; load tool ready","300 concurrent users for 15 minutes","1. Run the scalability load profile
+2. Record response times and error rate","95% of requests finish within 3 seconds and server errors stay below 1%","Low","Regression","Yes","Untested"
+"TC-NFR-008","Non-Functional","Health monitoring for availability","NFR-04","NFR-04","Monitoring tool configured","Health check every minute","1. Confirm health checks run every minute
+2. Stop the test service briefly
+3. Review the monitoring alert and report","Checks are recorded, the outage is detected and reported; monthly availability can be calculated","Low","Regression","No","Untested"
