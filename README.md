@@ -89,6 +89,7 @@ API testing of the JSONPlaceholder `posts` API. Postman is used for the function
 | Screenshots | [Assignment-4/Screenshots/](Assignment-4/Screenshots/) |
 | README (how to run the tests) | [Assignment-4/README.md](Assignment-4/README.md) |
 | Course certificate: Introduction to API Testing with Postman | [Assignment-4/Certificate/Postman_API_Testing_Certificate_Abdul_Rafay.png](Assignment-4/Certificate/Postman_API_Testing_Certificate_Abdul_Rafay.png) |
+| Course certificate: API Testing and Basic Overview of JMeter | [Assignment-4/Certificate/JMeter_API_Testing_Certificate_Abdul_Rafay.png](Assignment-4/Certificate/JMeter_API_Testing_Certificate_Abdul_Rafay.png) |
 
 - **Postman:** 7 requests (GET, POST, PUT, DELETE) and 39 automated assertions for status code, response time, response structure and field values. All passed.
 - **JMeter:** 10 users, 5 s ramp-up, 5 loops, 100 requests. Average response time 45 ms, throughput 21 requests/s, error rate 0%.
