@@ -22,8 +22,15 @@ Functional API tests are in a Postman collection. A basic load test is in an Apa
 | JMeter HTML dashboard | [JMeter-Results/HTML-Dashboard/index.html](JMeter-Results/HTML-Dashboard/index.html) |
 | JMeter console output | [JMeter-Results/JMeter_Console_Output.txt](JMeter-Results/JMeter_Console_Output.txt) |
 | Screenshots | [Screenshots/](Screenshots/) |
+| Course certificate: Introduction to API Testing with Postman | [Certificate/Postman_API_Testing_Certificate_Abdul_Rafay.png](Certificate/Postman_API_Testing_Certificate_Abdul_Rafay.png) |
 
 HTML reports open in a browser after you download or clone the repo. GitHub shows them as source code only.
+
+## Certificate
+
+10Pearls University course **Introduction to API Testing with Postman**, completed on 18 December 2026 (Certificate No. MI60433-9FYMNECB).
+
+![Introduction to API Testing with Postman certificate](Certificate/Postman_API_Testing_Certificate_Abdul_Rafay.png)
 
 ## Part 1 – Postman functional tests
 
