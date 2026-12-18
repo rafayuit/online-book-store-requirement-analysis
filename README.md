@@ -22,6 +22,13 @@ A high-level test plan and manual test cases for the Online Book Store, based on
 | Exported test cases with status (CSV) | [Assignment-2/Testworthy-Exports/Test_Cases_Export.csv](Assignment-2/Testworthy-Exports/Test_Cases_Export.csv) |
 | Run results as exported by Testworthy (JSON) | [Assignment-2/Testworthy-Exports/test-run-2034-results.json](Assignment-2/Testworthy-Exports/test-run-2034-results.json) |
 | Testworthy steps followed | [Assignment-2/Testworthy-Guide.md](Assignment-2/Testworthy-Guide.md) |
+| Course certificate: Test Case Management With Testworthy | [Assignment-2/Certificate/Testworthy_Certificate_Abdul_Rafay.png](Assignment-2/Certificate/Testworthy_Certificate_Abdul_Rafay.png) |
+
+### Certificate
+
+10Pearls University course **Test Case Management With Testworthy**, completed on 18 December 2026 (Certificate No. RW57341-BC6CVXQI).
+
+![Test Case Management With Testworthy certificate](Assignment-2/Certificate/Testworthy_Certificate_Abdul_Rafay.png)
 
 ### Test case summary
 
