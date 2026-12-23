@@ -93,3 +93,15 @@ API testing of the JSONPlaceholder `posts` API. Postman is used for the function
 
 - **Postman:** 7 requests (GET, POST, PUT, DELETE) and 39 automated assertions for status code, response time, response structure and field values. All passed.
 - **JMeter:** 10 users, 5 s ramp-up, 5 loops, 100 requests. Average response time 45 ms, throughput 21 requests/s, error rate 0%.
+
+## Assignment 5 – Playwright Automation (Daraz.pk)
+
+UI tests for Daraz.pk using Playwright and the Page Object Model: search, brand and price filters, product count, product details and free shipping check. How to run: [Assignment-5/README.md](Assignment-5/README.md)
+
+| Deliverable | File |
+|---|---|
+| Test scripts | [Assignment-5/tests/](Assignment-5/tests/) |
+| Page objects | [Assignment-5/pages/](Assignment-5/pages/) |
+| Configuration | [Assignment-5/playwright.config.js](Assignment-5/playwright.config.js) |
+| Test report (HTML) | [Assignment-5/Test-Report/index.html](Assignment-5/Test-Report/index.html) |
+| README (how to run the tests) | [Assignment-5/README.md](Assignment-5/README.md) |

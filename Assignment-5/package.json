@@ -1,0 +1,16 @@
+{
+  "name": "daraz-playwright-automation",
+  "version": "1.0.0",
+  "description": "UI tests for Daraz.pk using Playwright and the Page Object Model",
+  "private": true,
+  "author": "Abdul Rafay",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
