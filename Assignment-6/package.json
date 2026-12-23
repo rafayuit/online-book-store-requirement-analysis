@@ -1,0 +1,14 @@
+{
+  "name": "saucedemo-cypress-automation",
+  "version": "1.0.0",
+  "description": "UI tests for SauceDemo using Cypress and the Page Object Model",
+  "private": true,
+  "author": "Abdul Rafay",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^16.7.0"
+  }
+}

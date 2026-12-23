@@ -105,3 +105,16 @@ UI tests for Daraz.pk using Playwright and the Page Object Model: search, brand 
 | Configuration | [Assignment-5/playwright.config.js](Assignment-5/playwright.config.js) |
 | Test report (HTML) | [Assignment-5/Test-Report/index.html](Assignment-5/Test-Report/index.html) |
 | README (how to run the tests) | [Assignment-5/README.md](Assignment-5/README.md) |
+
+## Assignment 6 – Cypress Automation (SauceDemo)
+
+UI tests for SauceDemo using Cypress, the Page Object Model and custom commands: login failure, login success, homepage and product navigation. 18 tests, all passed. How to run: [Assignment-6/README.md](Assignment-6/README.md)
+
+| Deliverable | File |
+|---|---|
+| Test scripts | [Assignment-6/cypress/e2e/](Assignment-6/cypress/e2e/) |
+| Page objects | [Assignment-6/cypress/pages/](Assignment-6/cypress/pages/) |
+| Custom commands | [Assignment-6/cypress/support/commands.js](Assignment-6/cypress/support/commands.js) |
+| Configuration | [Assignment-6/cypress.config.js](Assignment-6/cypress.config.js) |
+| Test result (screenshot) | [Assignment-6/Screenshots/Cypress_Test_Results.png](Assignment-6/Screenshots/Cypress_Test_Results.png) |
+| README (how to run the tests) | [Assignment-6/README.md](Assignment-6/README.md) |
