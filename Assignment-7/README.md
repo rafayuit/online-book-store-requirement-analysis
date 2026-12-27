@@ -28,6 +28,7 @@ Assignment-7/
 │       ├── LoginFailureTest.java
 │       ├── LoginSuccessTest.java
 │       └── ProductTest.java
+├── Certificate/                        Course certificate
 ├── Screenshots/                        Test result
 ├── Test-Report/index.html              TestNG report
 ├── pom.xml
@@ -80,6 +81,12 @@ There are 20 tests in total.
 All 20 tests passed on 27-Dec-2026 in Chrome 159 and Edge 159. Full report: [Test-Report/index.html](Test-Report/index.html)
 
 ![TestNG test results](Screenshots/TestNG_Test_Results.png)
+
+## Certificate
+
+10Pearls University course **Automation With Selenium Web Driver and TestNg**, completed on 27 December 2026 (Certificate No. NK54709-KXN4AAH6).
+
+![Automation With Selenium Web Driver and TestNg certificate](Certificate/Selenium_TestNG_Certificate_Abdul_Rafay.png)
 
 ## Notes
 

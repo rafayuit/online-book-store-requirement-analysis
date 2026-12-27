@@ -132,3 +132,4 @@ UI tests for SauceDemo using Java, Selenium WebDriver, TestNG and Maven with the
 | Test report (HTML) | [Assignment-7/Test-Report/index.html](Assignment-7/Test-Report/index.html) |
 | Test result (screenshot) | [Assignment-7/Screenshots/TestNG_Test_Results.png](Assignment-7/Screenshots/TestNG_Test_Results.png) |
 | README (how to run the tests) | [Assignment-7/README.md](Assignment-7/README.md) |
+| Course certificate: Automation With Selenium Web Driver and TestNg | [Assignment-7/Certificate/Selenium_TestNG_Certificate_Abdul_Rafay.png](Assignment-7/Certificate/Selenium_TestNG_Certificate_Abdul_Rafay.png) |
