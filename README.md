@@ -118,3 +118,17 @@ UI tests for SauceDemo using Cypress, the Page Object Model and custom commands:
 | Configuration | [Assignment-6/cypress.config.js](Assignment-6/cypress.config.js) |
 | Test result (screenshot) | [Assignment-6/Screenshots/Cypress_Test_Results.png](Assignment-6/Screenshots/Cypress_Test_Results.png) |
 | README (how to run the tests) | [Assignment-6/README.md](Assignment-6/README.md) |
+
+## Assignment 7 – Selenium Automation (SauceDemo)
+
+UI tests for SauceDemo using Java, Selenium WebDriver, TestNG and Maven with the Page Object Model: login failure, login success, homepage and product navigation. 20 tests, all passed. How to run: [Assignment-7/README.md](Assignment-7/README.md)
+
+| Deliverable | File |
+|---|---|
+| Test scripts | [Assignment-7/src/test/java/com/saucedemo/tests/](Assignment-7/src/test/java/com/saucedemo/tests/) |
+| Page objects | [Assignment-7/src/main/java/com/saucedemo/pages/](Assignment-7/src/main/java/com/saucedemo/pages/) |
+| Reusable commands | [Assignment-7/src/main/java/com/saucedemo/utils/ElementActions.java](Assignment-7/src/main/java/com/saucedemo/utils/ElementActions.java) |
+| Configuration | [Assignment-7/pom.xml](Assignment-7/pom.xml), [Assignment-7/testng.xml](Assignment-7/testng.xml) |
+| Test report (HTML) | [Assignment-7/Test-Report/index.html](Assignment-7/Test-Report/index.html) |
+| Test result (screenshot) | [Assignment-7/Screenshots/TestNG_Test_Results.png](Assignment-7/Screenshots/TestNG_Test_Results.png) |
+| README (how to run the tests) | [Assignment-7/README.md](Assignment-7/README.md) |
